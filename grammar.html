@@ -75,8 +75,13 @@
       recompute exactly from their own counts. The p-values printed alongside them in the September
       write-up do not follow from those counts, so the fold is the number to carry and the test
       behind the p-value needs restating before either p is quoted.</p>
-      <p>The ranked candidate list from that sweep, 2,935 entries, ships as
-      <a href="data/final_ranked.json" target="_blank" rel="noopener">final_ranked.json</a>.</p>
+      <p>The ranked output of that sweep ships as
+      <a href="data/final_ranked.json" target="_blank" rel="noopener">final_ranked.json</a>. Read
+      its 2,935 entries by prefix rather than as a candidate count. 1,914 are
+      <code>PERM:</code> records, which are the dinucleotide-preserving permutation nulls drawn
+      from the real contigs and not candidates at all. 760 are <code>IMGVR:</code> and 37
+      <code>IMGPR:</code>, which are the real source-tagged loci. The remaining 224 are bare
+      UUIDs that carry no source and cannot be traced from this file alone.</p>
     </div>
   </section>
 
@@ -225,7 +230,8 @@
       <li><code><a href="data/five_ladder_671.json" target="_blank" rel="noopener">data/five_ladder_671.json</a></code>
       &mdash; <em>the 671 pure five-ladder arrays from the Evo 2 classification.</em></li>
       <li><code><a href="data/final_ranked.json" target="_blank" rel="noopener">data/final_ranked.json</a></code>
-      &mdash; <em>the 2,935 ranked candidates from the same sweep.</em></li>
+      &mdash; <em>the ranked output of the same sweep, 2,935 entries of which 1,914 are
+      permutation nulls. Not a list of 2,935 candidates.</em></li>
       <li><code><a href="data/top10_ynngg_summary.tsv" target="_blank" rel="noopener">data/top10_ynngg_summary.tsv</a></code>
       &mdash; <em>per-array YnnGG counts split by segment class for the ten cleanest repeats.</em></li>
       <li><code><a href="scripts/anchor_sweep.py" target="_blank" rel="noopener">scripts/anchor_sweep.py</a></code>

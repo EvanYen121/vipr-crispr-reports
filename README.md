@@ -19,8 +19,8 @@ This is the second of two handoffs; the first, on satellite vrRNAs in *Escherich
 | `search.html` | the array-first search and the caller-free census |
 | `open.html` | the published paper, and what none of this establishes |
 | `candidates.html` | viewer: all 175 default-minced candidate arrays, tier-filterable |
-| `ladder.html` | viewer: the ten cleanest-repeat arrays as pentamer tracks |
-| `data/` | the result tables and annotated records the pages cite |
+| `ladder.html` | viewer: ten arrays as pentamer tracks, picked for clean repeat boundaries rather than for strength. Nine are in the triage's underpowered drop bucket |
+| `data/` | the result tables and annotated records the pages cite. `final_ranked.json` is the one file to read by prefix: 1,914 of its 2,935 entries are `PERM:` permutation nulls |
 | `scripts/` | the code that produced them |
 
 ## Which numbers you can check from here

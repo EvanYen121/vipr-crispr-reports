@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The ten clean-repeat arrays</title>
+<title>Ten arrays as pentamer tracks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -29,11 +29,28 @@
 <main class="page">
 
   <header>
-    <h1>Pentamer Ladder Viewer</h1>
-    <p class="lede">The ten clean-repeat arrays, read on the effector strand. Each row starts at a
+    <div class="fm">
+      <span>viewer</span><span>vrRNA in CRISPR space</span><span>2026-09 to 2026-11</span>
+      <span>computational</span><span>ten arrays</span>
+    </div>
+    <h1 style="margin-top:10px">Pentamer Ladder Viewer</h1>
+    <p class="prov">Ten arrays from the top 50, read on the effector strand. Each row starts at a
     repeat, so copies of the same repeat line up in columns. A unit in frame with its neighbours
     stays on one track.</p>
   </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">Which ten these are, and which ten they are not.</b>
+    <p>They were picked for having cleanly called repeat boundaries, so that the rows line up and
+    a frame shift is visible. That is a drawing criterion and not a quality one. Nine of the ten
+    carry only four or five repeat copies and sit in the <code>C_DROP_underpowered</code> bucket
+    of the top-50 Geneious triage, including row 01, which is the Ace Lake array at its 387 bp
+    extent. Row 09 carries 13 copies and is the only one of the ten in <code>A_KEEP</code>. So
+    these are not the ten strongest arrays in the corpus. The triage's own keep set is a different
+    ten and shares only row 09 with this page, and it is in
+    <code>15_vrrna_in_crispr_space/results/geneious_top50/</code> of the lab folder rather than
+    here. Each row prints its own contig, so any row can be traced back to that folder.</p>
+  </section>
 
   <section aria-labelledby="f">
     <h2 id="f">Truncated units</h2>

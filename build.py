@@ -20,7 +20,7 @@ PAGES = [
     ("search.html",     "The search",     "Looking for more of them"),
     ("open.html",       "Open questions", "What is not established"),
     ("candidates.html", "All 175",        "Every candidate array"),
-    ("ladder.html",     "Ten arrays",     "The ten clean-repeat arrays"),
+    ("ladder.html",     "Ten arrays",     "Ten arrays as pentamer tracks"),
 ]
 
 GH = "https://github.com/EvanYen121/vipr-crispr-reports/tree/main"
