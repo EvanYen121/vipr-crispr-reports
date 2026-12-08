@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The period-5 grammar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html">Contents</a>
+  <a href="acelake.html">Ace Lake</a>
+  <a href="grammar.html" aria-current="page">The grammar</a>
+  <a href="search.html">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html">All 175</a>
+  <a href="ladder.html">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <div class="fm">
+      <span>note</span><span>vrRNA in CRISPR space</span><span>2026-09 to 2026-11</span>
+      <span>computational</span><span>measured</span>
+    </div>
+    <h1 style="margin-top:10px">The period-5 grammar</h1>
+    <p class="prov">What the repeat motif in these loci actually is, how it was separated from
+    chance, and why the repeats carrying it are not themselves guide units.</p>
+  </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">The short version, if nothing below gets read.</b>
+    <p>The motif in these repeats is <code>CnnGG</code> and not <code>YnnGG</code>, the T half of
+    the pyrimidine being depleted rather than neutral. It is genuinely present in the repeats and
+    it is specific to these loci, which is the thing that was asked. But the repeats are not guide
+    units, and the register does not reset at them the way the first pass said.</p>
+  </section>
+
+  <nav aria-label="Contents">
+    <ul class="toc">
+      <li><a href="#evo">01 Where it started</a></li>
+      <li><a href="#motif">02 The motif is CnnGG</a></li>
+      <li><a href="#spec">03 Specificity</a></li>
+      <li><a href="#guides">04 Not guide units</a></li>
+      <li><a href="#frame">05 The junction correction</a></li>
+      <li><a href="#anchor">06 The anchor the detector was hardcoded to</a></li>
+      <li><a href="#src">Files</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec" id="evo" aria-labelledby="h1">
+    <h2 id="h1"><span class="n">01</span> Where it started: an Evo 2 sweep over CRISPR arrays</h2>
+    <div class="body">
+      <p>The thread opens with a question about what a CRISPR array looks like to a genome language
+      model. Scoring arrays with Evo 2 and classifying them by which periods fire together splits
+      <b>44,078 classified arrays</b> into three groups: no periodic structure at all in 30,609, a
+      codon ladder at periods 3, 6, 9 and 12 in 8,179, and a <b>pure five-ladder class of 671</b>.
+      That last class is the object this whole thread is about, and the 671 records ship here as
+      <a href="data/five_ladder_671.json" target="_blank" rel="noopener">five_ladder_671.json</a>.
+      Ace Lake sits at rank 6 inside it, which is to say it is a member of a family and not a
+      singleton.</p>
+      <p>The five-ladder class is enriched for an unannotated Cas7-clan effector by a large margin.
+      Fourteen of the top 20 arrays carry one, 70%, against a baseline of 121 in 26,970, which is
+      <b>156-fold</b>; over the top 40 it is 35 of 40 at <b>195-fold</b>. Both fold changes
+      recompute exactly from their own counts. The p-values printed alongside them in the September
+      write-up do not follow from those counts, so the fold is the number to carry and the test
+      behind the p-value needs restating before either p is quoted.</p>
+      <p>The ranked candidate list from that sweep, 2,935 entries, ships as
+      <a href="data/final_ranked.json" target="_blank" rel="noopener">final_ranked.json</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="motif" aria-labelledby="h2">
+    <h2 id="h2"><span class="n">02</span> The motif is CnnGG and not YnnGG</h2>
+    <div class="body">
+      <p>Scoring the pyrimidines together is what made this look weak. Measured against a
+      1st-order Markov null fitted per segment class per array, with repeat sequences deduplicated
+      within each array, <code>CnnGG</code> runs <b>2.40&times;</b> in the repeats and
+      <b>2.12&times;</b> in the spacers while <code>TnnGG</code> runs <b>0.57&times;</b> and
+      <b>0.84&times;</b>, so the T form is actively depleted and pooling C with T dilutes a real
+      2.40&times; signal down to 1.54&times;. Flank from the same contigs reads 0.98&times;, which
+      is what rules out composition. The first pass of this measurement put the repeat effect at
+      1.26&times; because it used a mononucleotide null, and GG is strongly dinucleotide-biased, so
+      every fold here is over the dinucleotide null and never over a shuffle.
+      <span class="cite">on the cluster</span></p>
+      <div class="scroll" tabindex="0" aria-label="Motif table"><table id="t-motif"></table></div>
+      <p class="note" id="n-motif"></p>
+      <p>Both G's and the C are each required. <code>NnnGG</code>, which is simply &ldquo;ends in
+      GG&rdquo;, sits at 0.95&times; and therefore carries no signal whatever, and dropping either G
+      collapses the fold to 1.11&ndash;1.16&times;. Against all 96 equally-specific patterns, two-fold
+      IUPAC at position 1 with fixed bases at positions 4 and 5, YnnGG ranks <b>4 of 96</b> in
+      repeats and <b>1 to 2 of 96</b> in spacers, and <b>65 of 96</b> in flank. Period-5 selection on
+      its own would lift every 5-mer pattern equally, so the ranking is not circularity from the way
+      the candidates were picked.</p>
+      <p>Ace Lake gives the same answer from a different direction, and this one is checkable from
+      the files here: recomputing its array directly from the deposited sequence, all <b>13</b> of
+      its YnnGG pentamers are <code>CnnGG</code> and <b>zero</b> are <code>TnnGG</code>. The
+      per-array counts for the ten cleanest-repeat arrays are in
+      <a href="data/top10_ynngg_summary.tsv" target="_blank" rel="noopener">top10_ynngg_summary.tsv</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="spec" aria-labelledby="h3">
+    <h2 id="h3"><span class="n">03</span> It is in the repeats, and real CRISPR repeats show nothing</h2>
+    <div class="body">
+      <p>Across 135,863 arrays with at least three repeats, taken from CRISPRCasdb's 37,012 arrays
+      in 36,605 complete bacterial and archaeal genomes, 26,779 from IMG/VR and 4,773 from IMG/PR,
+      real CRISPR repeats sit at <b>1.00&times;</b>, <b>0.95&times;</b> and <b>1.15&times;</b>. The
+      candidates are the only thing in the whole corpus that departs from chance, at 2.40&times; in
+      repeats and 2.12&times; in spacers, and the gap statistic separates them just as sharply:
+      <b>93%</b> of their spacer gaps are multiples of 5 against a chance rate of 20% and corpus
+      rates of 10.8 to 19.6%. <span class="cite">on the cluster</span></p>
+      <div class="scroll" tabindex="0" aria-label="Specificity table"><table id="t-spec"></table></div>
+      <p class="note" id="n-spec"></p>
+      <p>It does not extend down the candidate list. Binned by Evo 2 rank, ranks 11 to 25 run
+      2.83&times; in repeats, ranks 51 to 100 run 1.24&times;, and from rank 101 onward the signal
+      is flat at background, 0.74 to 1.13&times; against 1.01&times; for 20,000 unranked arrays.
+      It is a top-50 phenomenon, so the 2,935-long candidate list does not contain more of this
+      class and the extra candidates are not hiding more members.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="guides" aria-labelledby="h4">
+    <h2 id="h4"><span class="n">04</span> The repeats carry the motif at fixed positions, but they are not guide units</h2>
+    <div class="body">
+      <p>Pooling repeat copies per element and aligning them by best ungapped offset gives
+      <b>24 fixed CnnGG columns against 10.5 expected</b>, a 2.28&times; excess at Poisson
+      p&nbsp;=&nbsp;2.4e-4, where 2,000 CRISPRCasdb arrays matched on copy count and repeat length
+      sit at <b>1.05&times;</b>. So the motif is a genuine, positioned, reproducible feature of
+      these repeats and not of CRISPR repeats generally, holding at the level of the repeat
+      consensus rather than per copy. But only <b>2 of 10</b> gaps between fixed columns are
+      multiples of 5, which is exactly chance, and the modal gap is 9. The repeats are therefore not
+      internally tiled guide arrays. One element, E09, is the clean counter-example with fixed
+      columns at 2, 7 and 12, and it is also one of the four cleanest repeats by copy identity.
+      <span class="cite">on the cluster</span></p>
+      <p>Two further lines point the same way. Ladder units inside repeats carry <b>2.49 bits</b> of
+      <code>NN</code> entropy against <b>3.93 bits</b> in spacers, where 5,000 spacer subsamples of
+      the same size average 3.67 with a minimum of 3.16, and since repeat copies are conserved by
+      definition they cannot specify different targets. And the repeats do not fold: MFE z-scored
+      against 300 dinucleotide shuffles gives a median of <b>+0.44</b> for the candidates against
+      <b>&minus;2.10</b> for 300 CRISPRCasdb repeats of the same length range through the identical
+      pipeline, Mann-Whitney p&nbsp;=&nbsp;1.3e-07, with 11% of candidate repeats significantly
+      structured against 53% of real ones. The median candidate repeat is less structured than its
+      own dinucleotide shuffle. Pseudoknots are absent as well, 0 of 10 on the crossing stem alone,
+      with the detector validated first at 20 of 20 on synthetic H-types of the same size.</p>
+      <p>Two repeats are genuinely structured and both survive Bonferroni correction, rank 3
+      at 50 bp with a 13 bp stem, z&nbsp;=&nbsp;&minus;4.79, p&nbsp;=&nbsp;0.00070, and E01 at 44 bp,
+      z&nbsp;=&nbsp;&minus;3.87, p&nbsp;=&nbsp;0.00055. An earlier pass reported only one of them
+      because 300 shuffles floor the empirical p at 0.0033 and cannot resolve anything below it.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="frame" aria-labelledby="h5">
+    <h2 id="h5"><span class="n">05</span> The correction: the ladder runs in frame through the repeat boundary</h2>
+    <div class="body">
+      <p>The first pass concluded that the pentamer register resets at every repeat and that a
+      single giant reading frame was refuted. That came from a statistic which could not see local
+      continuity, because a repeat holds only 1 to 3 CnnGG hits and phase drifts along an array.
+      Scoring every GG at each junction separately, with a side counting only if it carries a
+      ladder of at least 2 GGs, reverses it. <b>14 of 33</b> corrected elements have a repeat with
+      three or more GGs at 5 nt spacing, against 0.7% of 11,163 CRISPRCasdb repeats and 0.45% of
+      15,855 IMG/VR repeats, and <b>111 of 136 junctions (82%)</b> carry the spacer ladder in frame
+      into the next repeat against a chance rate of 20%. The ladder enters the repeat in frame and
+      leaves either in frame or shifted by exactly one register.
+      <span class="cite">on the cluster</span></p>
+      <div class="scroll" tabindex="0" aria-label="Junction table"><table id="t-junc"></table></div>
+      <p class="note" id="n-junc"></p>
+      <p>So the repeats use the same grammar as the spacers and sit in frame with them, which puts
+      the giant-vrRNA reading back on the table in a form carrying a register shift at each repeat.
+      It does not make them vrRNAs. There is no target, no transcript and no processing, and the
+      information argument above is unchanged, so the honest reading is a fixed, low-information
+      stretch of the same ladder rather than either a CRISPR repeat or a guide segment. The limit
+      worth stating alongside it: the top 50 were selected on spacer-local period 5 and then Evo 2
+      while the controls were not, and repeat ladders may be partly selected because Evo 2 saw whole
+      windows. Junction frame was never a selection criterion, which is what makes that row the
+      load-bearing one.</p>
+      <p>There is published precedent for array boundaries being poorly defined here. Yoon et al.'s
+      Fig. S20 on staggered vrRNA arrays records that individual vrRNAs derive from positions
+      overlapping by one nucleotide, so that the end of one vrRNA marks the start of another. If
+      that is the general case then asking where a repeat stops and a spacer starts is the wrong
+      question, which is roughly what the junction measurement found from the other end.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="anchor" aria-labelledby="h6">
+    <h2 id="h6"><span class="n">06</span> The anchor the detector was hardcoded to</h2>
+    <div class="body">
+      <p>A scanner that gates on <code>GG</code> cannot see a <code>G[AC]</code> ladder, which is
+      the one Ace Lake carries. Corpus-wide the cost of that was measured: a GG-only detector misses
+      <b>1,360 of 2,635</b> ladder sites, <b>51.6%</b>, and <b>579 independent elements</b> need a
+      two-fold class such as <code>G[AC]</code> or <code>G[GT]</code> to be seen at all. Sweeping
+      the anchor instead of hardcoding it was measured at <b>zero false positives in 12,001 real
+      CRISPR arrays</b> and 44% more candidates. <span class="cite">on the cluster</span></p>
+      <p>The frozen statistic is the maximum over 18 anchors, five phases and two strands, with a
+      run threshold of 8, and it is in
+      <a href="scripts/anchor_sweep.py" target="_blank" rel="noopener">anchor_sweep.py</a>. Using
+      the max over all 18 rather than over the 16 single-character pairs matters: on the top 50
+      elements the <code>GG</code>-only gate passes 15, the best of 16 passes 17, and the best of
+      18 passes 22. Five elements are rescued only by a two-fold class, which is the local,
+      small-scale version of the corpus-wide number above.</p>
+      <p>This is where the handoff touches the published work most directly. Yoon et al. record in
+      their Methods, under VIPR system discovery, that for loci lacking recognizable YNNGG repeats
+      the candidate vrRNAs were identified from Evo 2 scoring patterns, and that this revealed
+      alternative vrRNAs comprising NNNGG, YNNNG and NNNNG repeats. The paper already says YNNGG is
+      not universal and names three alternative registers. The anchor sweep is the same observation
+      arrived at from a detector's blind spot rather than from a discovery pipeline.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="sec" id="src" aria-labelledby="h7">
+    <h2 id="h7">Files</h2>
+    <ul class="srcs">
+      <li><code><a href="data/five_ladder_671.json" target="_blank" rel="noopener">data/five_ladder_671.json</a></code>
+      &mdash; <em>the 671 pure five-ladder arrays from the Evo 2 classification.</em></li>
+      <li><code><a href="data/final_ranked.json" target="_blank" rel="noopener">data/final_ranked.json</a></code>
+      &mdash; <em>the 2,935 ranked candidates from the same sweep.</em></li>
+      <li><code><a href="data/top10_ynngg_summary.tsv" target="_blank" rel="noopener">data/top10_ynngg_summary.tsv</a></code>
+      &mdash; <em>per-array YnnGG counts split by segment class for the ten cleanest repeats.</em></li>
+      <li><code><a href="scripts/anchor_sweep.py" target="_blank" rel="noopener">scripts/anchor_sweep.py</a></code>
+      &mdash; <em>the frozen 18-anchor statistic.</em></li>
+      <li><code><a href="scripts/seqscan.py" target="_blank" rel="noopener">scripts/seqscan.py</a></code>,
+      <code><a href="scripts/grammar_scan.py" target="_blank" rel="noopener">grammar_scan.py</a></code>,
+      <code><a href="scripts/label_all_ynngg.py" target="_blank" rel="noopener">label_all_ynngg.py</a></code>
+      &mdash; <em>the scanners behind the motif and specificity numbers.</em></li>
+      <li><code><a href="scripts/repeat_ladder_test.py" target="_blank" rel="noopener">scripts/repeat_ladder_test.py</a></code>
+      and <code><a href="scripts/repeat_ladder_compare.py" target="_blank" rel="noopener">repeat_ladder_compare.py</a></code>
+      &mdash; <em>the junction measurement. Both run here; their two control window sets do not
+      ship and are on the cluster.</em></li>
+    </ul>
+    <h2 style="margin-top:14px">Where this came from</h2>
+    <ul class="srcs">
+      <li><b>2026-09-20/21</b> &mdash; the Evo 2 sweep, the harmonic ladder classification and the
+      effector enrichment.</li>
+      <li><b>2026-11-04 to 11-07</b> &mdash; the corpus-wide CnnGG measurement, the specificity
+      controls, the repeat and junction work.</li>
+      <li><b>On the cluster</b> &mdash; <code>biotite:/groups/doudna/evany/ladderhunt/</code> holds
+      the corpus-wide site tables that the marked figures on this page rest on.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script type="module">
+const R = await (await fetch('data/ynngg.json')).json();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function table(id, head, rows, note, noteId) {
+  document.getElementById(id).innerHTML =
+    '<thead><tr>' + head.map(h => `<th scope="col">${esc(h)}</th>`).join('') + '</tr></thead><tbody>' +
+    rows.map(r => `<tr${r.hi ? ' class="hi"' : ''}>` +
+      r.cells.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody>';
+  if (note && noteId) document.getElementById(noteId).textContent = note;
+}
+
+table('t-motif', R.motif.head,
+  R.motif.rows.map(r => ({ hi: r.hi, cells: [`<code>${esc(r.p)}</code>`, r.r, r.s] })),
+  R.motif.note, 'n-motif');
+
+table('t-spec', R.specificity.head,
+  R.specificity.rows.map(r => ({ hi: r.hi, cells: [esc(r.c), r.n, r.r, r.s, r.g] })),
+  R.specificity.note, 'n-spec');
+
+table('t-junc', R.junction.head,
+  R.junction.rows.map(r => ({ hi: r.hi, cells: [esc(r.t), r.a, r.b, r.c, r.d] })),
+  R.junction.note, 'n-junc');
+
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+  const el = document.querySelector(a.getAttribute('href'));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(null, '', a.getAttribute('href'));
+}));
+</script>
+</body>
+</html>

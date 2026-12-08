@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Every candidate array</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html">Contents</a>
+  <a href="acelake.html">Ace Lake</a>
+  <a href="grammar.html">The grammar</a>
+  <a href="search.html">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html" aria-current="page">All 175</a>
+  <a href="ladder.html">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <h1>All 175 candidates</h1>
+    <p class="lede">Every CRISPR array minced called at <b>default settings</b> on the 136
+    vipr-carrying contigs — the complete set of systems that could have been Ace Lake-like by this
+    route, not just the ones that passed. Sorted by tier, then by ladder run.</p>
+  </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">What the tiers mean</b>
+    <p><b>Tier 3</b> is the full template: every scoreable spacer significant <i>and</i> zero
+    repeats significant. <b>Tier 2</b> is ≥2 spacers with no repeats — not a usable category,
+    because a long array gets significant spacers by chance (a 167-spacer array yields 8.4 at
+    α&nbsp;=&nbsp;0.05). <b>Tier 1</b> is one spacer. <b>Tier 0</b> is none. Only tier 3 is
+    immune to array size, which is why the result is stated on it alone.</p>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <div class="bar" role="group" aria-label="View options">
+    <div class="seg"><span>Tier</span><div>
+      <button id="t-3" aria-pressed="true">3 only</button><button id="t-2" aria-pressed="false">2+</button><button id="t-1" aria-pressed="false">1+</button><button id="t-0" aria-pressed="false">All</button></div></div>
+    <div class="seg"><span>Frame</span><div>
+      <button id="fr-a" aria-pressed="true">GGYNN</button><button id="fr-b" aria-pressed="false">YNNGG</button></div></div>
+    <div class="seg"><span>Show</span><div>
+      <button id="vw-a" aria-pressed="true">Repeats</button><button id="vw-b" aria-pressed="false">Whole array</button></div></div>
+  </div>
+
+  <section aria-labelledby="s">
+    <h2 id="s">The catalogue</h2>
+    <div class="scroll" tabindex="0" aria-label="All arrays"><table id="tab"></table></div>
+    <p class="note" id="tnote"></p>
+  </section>
+
+  <div id="recs" style="display:grid;gap:30px"></div>
+</main>
+
+<script type="module">
+import { track, wireToggles } from './assets/track.js';
+
+const R = await (await fetch('data/all175.json')).json();
+const DATA = R.records;
+let minTier = 3;
+
+const ACE = new Set(['Ga0374944_614632', 'Ga0307928_10007721']);
+
+function counts() {
+  const c = {};
+  DATA.forEach(r => c[r.tier] = (c[r.tier] || 0) + 1);
+  document.getElementById('counts').innerHTML =
+    [3, 2, 1, 0].map(t => `<span>tier ${t} <b>${c[t] || 0}</b></span>`).join('') +
+    `<span>total <b>${DATA.length}</b></span>` +
+    `<span>on <b>136</b> contigs</span>`;
+  document.getElementById('tnote').textContent = R.note;
+}
+
+function visible() { return DATA.filter(r => r.tier >= minTier); }
+
+function table() {
+  const head = ['Array', 'Tier', 'Repeats', 'Identity', 'Spacers sig', 'Repeats sig',
+                'Anchor', 'Ladder', 'Effector', 'Profile'];
+  document.getElementById('tab').innerHTML =
+    '<thead><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    visible().map(r => `<tr${r.tier === 0 ? ' class="dim"' : ''}>` +
+      `<td><a href="#r${r.id}" data-go="r${r.id}">${r.contig}</a>` +
+        `${ACE.has(r.contig) ? ' <span class="pill">Ace Lake</span>' : ''}</td>` +
+      `<td><span class="tierpill t${r.tier}">${r.tier}</span></td>` +
+      `<td>${r.n_rep} × ${r.rep_len} bp</td><td>${r.idy}</td>` +
+      `<td class="${r.nsig ? 'ok' : 'no'}">${r.nsig} of ${r.ns}</td>` +
+      `<td class="${r.nrsig ? 'no' : 'ok'}">${r.nrsig} of ${r.nr}</td>` +
+      `<td><code>${r.scaffold}</code>${r.anchor_called ? '' : '<span class="descr">*</span>'}</td>` +
+      `<td>${r.lad_run}</td><td>${r.vipr}</td><td>${r.prof}</td></tr>`).join('') + '</tbody>';
+}
+
+function records() {
+  const v = visible();
+  document.getElementById('recs').innerHTML = v.map(r => `<section class="rec" id="r${r.id}">
+    <header><h3>${r.contig}</h3><span class="meta">tier ${r.tier} · ${r.scaffold} · ${r.n_rep} × ${r.rep_len} bp · ${r.nsig}/${r.ns} spacers, ${r.nrsig}/${r.nr} repeats · ${r.prof} ${r.vipr} bits · array ${r.array[0]}..${r.array[1]}</span></header>
+    ${r.truncated ? `<p class="note">Showing the first ${r.shown} of ${r.n_rep} repeats.</p>` : ''}
+    <div class="scroll" tabindex="0" aria-label="Pentamer tracks for ${r.contig}">${track(r, r.lines)}</div></section>`).join('');
+}
+
+function redraw() { table(); records(); }
+
+const tbtns = [['t-3', 3], ['t-2', 2], ['t-1', 1], ['t-0', 0]];
+tbtns.forEach(([id, t]) => {
+  document.getElementById(id).addEventListener('click', () => {
+    minTier = t;
+    tbtns.forEach(([i2]) => document.getElementById(i2)
+      .setAttribute('aria-pressed', i2 === id));
+    redraw();
+  });
+});
+
+wireToggles(records);
+document.getElementById('tab').addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+counts(); redraw();
+</script>
+</body></html>

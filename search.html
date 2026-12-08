@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Looking for more of them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html">Contents</a>
+  <a href="acelake.html">Ace Lake</a>
+  <a href="grammar.html">The grammar</a>
+  <a href="search.html" aria-current="page">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html">All 175</a>
+  <a href="ladder.html">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <div class="fm">
+      <span>note</span><span>vrRNA in CRISPR space</span><span>2026-11-08</span>
+      <span>computational</span><span>pre-registered</span>
+    </div>
+    <h1 style="margin-top:10px">Looking for more of them</h1>
+    <p class="prov">Two searches for elements like Ace Lake, run from opposite ends. One lets a
+    standard CRISPR caller define the arrays and asks which pass; the other removes the caller
+    entirely and reads the repeat scaffold off the ladder.</p>
+  </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">4 of 175 against 0 of 1,614.</b>
+    <p>175 arrays that minced calls at default settings sit on <i>vipr</i>-carrying contigs; four
+    pass the full Ace Lake template. Two independent control arms, 869 arrays from length-matched
+    <i>vipr</i>-free viral contigs and 745 from the 224 bacterial genomes that carry a chromosomal
+    <i>vipr</i>, give <b>zero</b>. Fisher one-sided <b>p&nbsp;=&nbsp;8.88e-5</b> pooled. With Ace
+    Lake's own two assemblies removed from both numerator and denominator it is 2 of 173 against
+    0 of 1,614, <b>p&nbsp;=&nbsp;0.0093</b>.</p>
+  </section>
+
+  <nav aria-label="Contents">
+    <ul class="toc">
+      <li><a href="#why">01 Why the caller defines the spacers</a></li>
+      <li><a href="#pass">02 What passing means</a></li>
+      <li><a href="#four">03 The four arrays</a></li>
+      <li><a href="#new">04 The two new loci are a different system</a></li>
+      <li><a href="#sel">05 Why this is selective</a></li>
+      <li><a href="#free">06 The caller-free route</a></li>
+      <li><a href="#two">07 Two types, both separate from Ace Lake</a></li>
+      <li><a href="#src">Files</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec" id="why" aria-labelledby="h1">
+    <h2 id="h1"><span class="n">01</span> Why the array caller had to define the spacers</h2>
+    <div class="body">
+      <p>Every earlier pass in this thread chose its own repeat and spacer boundaries, which means
+      every earlier result could be argued away as a definition. Letting minced draw them at default
+      settings removes that argument completely: minced decides what a repeat is, the template only
+      decides which arrays pass. The hypothesis, the endpoint, the control arms and four void
+      conditions were fixed in writing before any array was verified from sequence.</p>
+      <p>The substrate is the whole un-dereplicated corpus, 38,738 contigs and 904,370,466 bp, every
+      member of the 0.50 <i>vipr</i> clusters rather than one representative each. Minced calls
+      <b>175 arrays on 136 contigs</b>, 0.35%, and all 136 carry a <i>vipr</i> above 27 bits. The
+      pool the inherited pipeline could reach was 11 contigs.</p>
+      <p>One void condition passed inside the run: default minced recovered Ace Lake's genuine array
+      at 26,321&ndash;26,707 and its sister's at 7,096&ndash;7,490 in the same job, so a negative
+      from this caller carries information. That gate exists because an earlier second caller,
+      CRISPRCasFinder, returned zero on the best candidate and also missed Ace Lake's real array, at
+      which point its zero meant nothing.</p>
+      <p>Array prevalence is not elevated near <i>vipr</i> at all, <b>0.35% against 0.46%</b> in
+      length-matched <i>vipr</i>-free contigs. Nothing here is an enrichment claim. It is a claim
+      about a property of the arrays that are there.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="pass" aria-labelledby="h2">
+    <h2 id="h2"><span class="n">02</span> What passing means</h2>
+    <div class="body">
+      <ul class="finds">
+        <li><b>Every scoreable spacer significant, and zero repeats significant.</b> That asymmetry
+        is the whole claim. It is a within-molecule comparison, guides against repeats on the same
+        DNA, so sample, assembler, GC, host and contig length cancel by construction.</li>
+        <li><b>One shared winning anchor across the spacers.</b> Not four spacers each finding a
+        different motif.</li>
+        <li><b>Significance is a permutation floor, not a parametric tail.</b> 10,000
+        dinucleotide-preserving shuffles, with the statistic taken as the maximum over 18 anchors,
+        5 phases and 2 strands, so multiplicity is handled by the null itself rather than by
+        Bonferroni.</li>
+        <li><b>Tier 3 is immune to array size and tier 2 is not.</b> Requiring every spacer is
+        unreachable by chance on a long array. A bacterial array of 167 spacers gets 8.4 significant
+        by chance at &alpha;&nbsp;=&nbsp;0.05, which is why a two-or-more tier is meaningless across
+        arms with different array sizes, and why the result is stated on tier 3 alone.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="four" aria-labelledby="h3">
+    <h2 id="h3"><span class="n">03</span> The four arrays</h2>
+    <div class="body">
+      <p>Two of the four are Ace Lake and its sister assembly, which are the positive control rather
+      than independent recurrences, so the honest count of genuinely new default-caller arrays is
+      <b>two</b>. The table is drawn from
+      <a href="data/believed.json" target="_blank" rel="noopener">believed.json</a>, and the
+      complete 175-record candidate set with tier filters is on the
+      <a href="candidates.html">candidates page</a>.</p>
+      <div class="scroll" tabindex="0" aria-label="Evidence table"><table id="ev"></table></div>
+      <p class="note" id="evnote"></p>
+      <p class="note" id="ggnote"></p>
+    </div>
+  </section>
+
+  <div class="bar" role="group" aria-label="View options">
+    <div class="seg"><span>Frame</span><div>
+      <button id="fr-a" aria-pressed="true">GGYNN</button><button id="fr-b" aria-pressed="false">YNNGG</button></div></div>
+    <div class="seg"><span>Show</span><div>
+      <button id="vw-a" aria-pressed="true">Repeats</button><button id="vw-b" aria-pressed="false">Whole array</button></div></div>
+  </div>
+
+  <div id="recs" style="display:grid;gap:30px"></div>
+
+  <section class="sec" id="new" aria-labelledby="h4">
+    <h2 id="h4"><span class="n">04</span> The two new loci are a different system, not more Ace Lakes</h2>
+    <div class="body">
+      <p>They are <code>CC</code>-anchored where Ace Lake is <code>G[AC]</code>. Their grammar is
+      <code>NN&middot;C-C</code> with two free specifier positions, where Ace Lake's is a
+      three-specifier <code>NNN-G-M</code> carrying 1.99 of 2 bits at all three. Their repeats are
+      23 bp at identities of <b>0.9203</b> and <b>0.8957</b>, where Ace Lake's are 37 bp at 0.9946
+      with four of five copies exact. They sit in a tighter cassette, <b>168 bp and 177 bp</b> from
+      their effector against Ace Lake's 593 to 601 bp, and their effectors are different
+      subfamilies, <code>c016</code> and <code>c019</code> against Ace Lake's <code>c014</code>.</p>
+      <p>The gene counts between array and effector, zero for the two new loci against one for Ace
+      Lake, come from prodigal calls made on the cluster. The deposited GenBank records that ship
+      here,
+      <a href="data/Ga0334862_001585_vipr_crispr_array.gb" target="_blank" rel="noopener">Ga0334862_001585</a>
+      and
+      <a href="data/Ga0335085_10013820_vipr_crispr_array.gb" target="_blank" rel="noopener">Ga0335085_10013820</a>,
+      each annotate the effector only, so the distances in them are checkable and the gene counts
+      are not. <span class="cite">gene calls on the cluster</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="sel" aria-labelledby="h5">
+    <h2 id="h5"><span class="n">05</span> Why this is selective</h2>
+    <div class="body">
+      <p>A real CRISPR array next to a <i>vipr</i> does not carry the ladder as a matter of course,
+      and the demonstration sits inside the case arm rather than in a control.
+      <code>Ga0180433_10000033</code> has 17 repeats of 36 bp at 0.91 identity beside a <i>vipr</i>
+      with only <b>1 of its 16</b> spacers significant, and <code>Ga0265325_10000012</code> has 23
+      repeats at 0.96 identity with <b>2 of 22</b>. Both are exactly the kind of array that a
+      proximity argument would have swept in.</p>
+      <div class="scroll" tabindex="0" aria-label="Near-miss table"><table id="miss"></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="free" aria-labelledby="h6">
+    <h2 id="h6"><span class="n">06</span> The caller-free route, and the metric that hid everything</h2>
+    <div class="body">
+      <p>The other search removes minced altogether. A regular repeat-plus-spacer unit of length U
+      displaces a period-5 register by U mod 5, so a scaffolded ladder appears as short runs
+      separated by a constant non-zero phase shift, and that signature can be read straight off a
+      contig. Over 2,340 effector-bearing viral contigs and 52,944,238 bp it finds
+      <b>2,635 ladder sites on 1,452 contigs</b>, collapsing to <b>877 independent elements</b>.
+      <span class="cite">on the cluster</span></p>
+      <p>Before that worked, the same census was ranked on the wrong statistic for three weeks.
+      <code>win_run_max</code>, the single longest period-5 run in a 60 nt window, cannot describe
+      this architecture: Ace Lake's ladder is <b>six runs of 8 to 12 units separated by gaps of 40
+      to 67 bp</b>, each dying inside the intervening repeat, and its spacers are 34 to 56 nt, so a
+      run above about 9 is evidence against the architecture rather than for it. Ace Lake reads
+      <code>win_run_max</code> 11, mid-pack, while the top of the ranked list reads 20. The metric
+      that built the catalogue ranked against the thing it was built to find. Any "sharpest
+      instance" ranking from that census means longest continuous ladder, never most Ace Lake-like.</p>
+      <p>Running the full template over the 2,635 sites leaves <b>eight loci</b>, and one of them is
+      Ace Lake's own sister assembly, recovered unaided by a gate calibrated on geometry alone.
+      Independence is about as strong as it gets: skani over all eight gives every pairwise identity
+      of <b>0.00</b>, below the detection floor, so they are eight undetectably related elements
+      across 8 vOTUs, 8 samples and <b>6 ecosystems</b>, carrying four grammars across five effector
+      subfamilies. Two of the eight lie inside a called coding sequence and were flagged under the
+      pre-registration's own void condition, leaving five clean intergenic loci that are not Ace
+      Lake.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="two" aria-labelledby="h7">
+    <h2 id="h7"><span class="n">07</span> Two types, both separate from Ace Lake</h2>
+    <div class="body">
+      <p>Measuring repeat conservation and specifier grammar on those eight gives a result nobody
+      was looking for: <b>the two properties are anticorrelated, and Ace Lake is the only element
+      carrying both</b>. The loci with the best repeats have the lowest position-3 entropy, and the
+      locus with the best grammar has almost no repeat at 7 bp. The eight do not reproduce Ace Lake.
+      They split it into a repeat-grade half and a grammar-grade half.</p>
+      <div class="scroll" tabindex="0" aria-label="Split table"><table id="t-split"></table></div>
+      <p class="note" id="n-split"></p>
+      <p>The obvious artefact is refuted by measurement rather than by argument. If a long conserved
+      repeat were depressing measured specifier entropy by contributing fixed columns, masking every
+      repeat-overlapping pentamer out of the count would push position-3 entropy up for the
+      long-repeat loci. It moves it <b>down or not at all in all nine</b>, from 0.00 to
+      &minus;0.29, so the two-specifier loci genuinely carry <code>NN&middot;G-C</code>. None of
+      them is a protein tandem repeat either: z-scored against 2,000 dinucleotide shuffles, period 5
+      wins every locus at z 7.31 to 21.98 and <b>period 3 is negative in every locus</b> at
+      &minus;0.61 to &minus;2.86. The locus most suspected of coding, with a prodigal call over its
+      footprint and a unit of exactly 147 bp which is 49 codons, carries the most negative period 3
+      and the strongest period 5 of the whole set.</p>
+      <p>The open question this leaves is the sharpest one here. Either Ace Lake is a fusion of two
+      commoner architectures, a conserved CRISPR-grade repeat scaffold carrying a three-specifier
+      guide grammar, or the anticorrelation is a detection artefact of a ladder-seeded search that
+      the masking test does not fully cover. It is untested, and the 2&times;2 is underpowered at
+      one "both" observed against 1.875 expected under independence with n&nbsp;=&nbsp;8.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="sec" id="src" aria-labelledby="h8">
+    <h2 id="h8">Files</h2>
+    <ul class="srcs">
+      <li><code><a href="data/believed.json" target="_blank" rel="noopener">data/believed.json</a></code>
+      &mdash; <em>the four passing arrays with their pentamer tracks, the evidence table and the
+      two near misses.</em></li>
+      <li><code><a href="data/all175.json" target="_blank" rel="noopener">data/all175.json</a></code>
+      &mdash; <em>all 175 candidates, 136 contigs, with tier and per-spacer results. The tier-3
+      predicate can be recomputed from this file.</em></li>
+      <li><code><a href="data/Ga0334862_001585_vipr_crispr_array.gb" target="_blank" rel="noopener">Ga0334862_001585</a></code>,
+      <code><a href="data/Ga0335085_10013820_vipr_crispr_array.gb" target="_blank" rel="noopener">Ga0335085_10013820</a></code>,
+      <code><a href="data/Ga0438458_00000069_vipr_array.gb" target="_blank" rel="noopener">Ga0438458_00000069</a></code>
+      &mdash; <em>the two new default-caller loci and the complete 200,805 bp soil viral genome
+      from the caller-free route, all annotated.</em></li>
+      <li><code><a href="data/ynngg.json" target="_blank" rel="noopener">data/ynngg.json</a></code>
+      &mdash; <em>the control-arm, four-array and repeat-versus-grammar tables.</em></li>
+    </ul>
+    <h2 style="margin-top:14px">Where this came from</h2>
+    <ul class="srcs">
+      <li><b>Pre-registration, before the run</b> &mdash; hypothesis, endpoint, control arms and
+      four void conditions, with the post-hoc changes recorded as deviations.</li>
+      <li><b>2026-11-08</b> &mdash; the array-first result and the caller-free template.</li>
+      <li><b>On the cluster</b> &mdash;
+      <code>biotite:/groups/doudna/evany/ladderhunt/arrayfirst/</code> holds the run, including the
+      two control arms, whose aggregated outputs are quoted in the write-up but are not in this
+      repository.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script type="module">
+import { track, wireToggles } from './assets/track.js';
+
+const [R, Y] = await Promise.all([
+  (await fetch('data/believed.json')).json(),
+  (await fetch('data/ynngg.json')).json(),
+]);
+const DATA = R.records, EV = R.evidence, MISS = R.nearmiss, NOTES = R.notes;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+function evidence() {
+  const head = ['Array', '', 'Repeats', 'Identity', 'Exact', 'Spacers sig', 'Repeats sig',
+                'Anchor', 'Ladder', 'as GG', 'Effector'];
+  document.getElementById('ev').innerHTML =
+    '<thead><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    EV.map(r => `<tr${r.ace ? ' class="ace"' : ''}>` +
+      `<td><a href="#r${r.id}" data-go="r${r.id}">${esc(r.contig)}</a></td>` +
+      `<td><span class="pill${r.ace ? '' : ' new'}">${r.ace ? 'control' : 'new'}</span></td>` +
+      `<td>${r.n_rep} × ${r.rep_len} bp</td><td>${r.identity}</td><td>${r.exact}</td>` +
+      `<td class="ok">${r.sig}</td><td class="no">${r.rsig}</td>` +
+      `<td><code>${esc(r.anchor)}</code></td>` +
+      `<td class="ok">${r.lad_run}</td><td class="no">${r.gg_run}</td>` +
+      `<td>${esc(r.eff)}</td></tr>`).join('') + '</tbody>';
+  document.getElementById('evnote').textContent = R.evnote;
+  document.getElementById('ggnote').textContent = R.ggnote;
+}
+
+function nearmiss() {
+  const head = ['Array', 'Repeats', 'Identity', 'Spacers significant'];
+  document.getElementById('miss').innerHTML =
+    '<thead><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    MISS.map(r => `<tr><td>${esc(r.contig)}</td><td>${r.n_rep} × ${r.rep_len} bp</td>` +
+      `<td>${r.identity}</td><td class="no">${r.sig}</td></tr>`).join('') + '</tbody>';
+}
+
+function records() {
+  document.getElementById('recs').innerHTML = DATA.map(r => `<section class="rec" id="r${r.id}">
+    <header><h3>${esc(r.contig)}</h3><span class="meta">${esc(r.label)} · ${esc(r.scaffold)} · ${r.n_rep} × ${r.rep_len} bp · array ${r.array[0]}..${r.array[1]}</span></header>
+    ${NOTES[r.id] ? `<p class="note">${NOTES[r.id]}</p>` : ''}
+    <div class="scroll" tabindex="0" aria-label="Pentamer tracks for ${esc(r.contig)}">${track(r, r.lines)}</div></section>`).join('');
+}
+
+document.getElementById('t-split').innerHTML =
+  '<thead><tr>' + Y.split.head.map(h => `<th scope="col">${esc(h)}</th>`).join('') +
+  '</tr></thead><tbody>' +
+  Y.split.rows.map(r => `<tr${r.hi ? ' class="hi"' : ''}>` +
+    [r.l, r.r, r.i, r.e, r.t].map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') +
+  '</tbody>';
+document.getElementById('n-split').textContent = Y.split.note;
+
+wireToggles(records);
+document.getElementById('ev').addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+evidence(); nearmiss(); records();
+
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+  const el = document.querySelector(a.getAttribute('href'));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(null, '', a.getAttribute('href'));
+}));
+</script>
+</body>
+</html>

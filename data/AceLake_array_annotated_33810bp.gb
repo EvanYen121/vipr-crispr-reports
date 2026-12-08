@@ -1,0 +1,1793 @@
+LOCUS       AceLake_VIPR_CRISPR    33810 bp    DNA     linear   ENV 19-SEP-2026
+DEFINITION  Uncultured Caudoviricetes sp. Ace Lake VIPR-CRISPR element, merged
+            contig; array-detail annotation (6 repeats, 5 spacers) plus vipr and vap.
+ACCESSION   .
+VERSION     .
+KEYWORDS    .
+SOURCE      uncultured Caudoviricetes sp. (Ace Lake, Antarctica)
+  ORGANISM  uncultured Caudoviricetes sp.
+            Viruses; Duplodnaviria; Heunggongvirae; Uroviricota; Caudoviricetes.
+COMMENT     ARRAY-DETAIL BUILD, 2026-09-19. Same 33,810 bp sequence as the
+            2026-08-06 build; this file adds per-unit CRISPR annotation that no
+            prior build carried, and re-draws the array transcribed-3-prime boundary.
+COMMENT     New here: every repeat copy and every spacer annotated individually;
+            spacer 5 (26,273..26,316) and the terminal repeat remnant R6
+            (26,256..26,272) annotated for the first time; the array is
+            26,256..26,715 = 460 bp, not 26,321..26,715 = 395 bp.
+COMMENT     Repeat convention is 49 bp. The 45-mer and 37-mer conventions in the
+            lab record both close on 395 bp for R1-R5 plus S1-S4; the 49-mer adds
+            TCA at the transcribed-3-prime end of each copy. Spacer 5-prime tags
+            differ between conventions because the window differs, not the DNA.
+COMMENT     Feature keys: repeats use repeat_region, spacers use misc_feature. The
+            2026-08-03 Geneious build typed repeat sub-features as polylinker,
+            which is not a real key and carries no convention colour.
+COMMENT     COMPLETE BUILD: all 40 CDS, 24 misc_feature and 3 variation records
+            from the 2026-08-06 build are carried over verbatim. Only the array
+            annotation is new or changed; the superseded repeat_region
+            complement(26321..26707) was dropped in favour of 26256..26715.
+FEATURES             Location/Qualifiers
+     source          1..33810
+                     /organism="uncultured Caudoviricetes sp."
+                     /mol_type="genomic DNA"
+                     /isolation_source="saline meromictic lake water, Ace Lake,
+                     Vestfold Hills, Antarctica"
+                     /db_xref="IMG/VR:IMGVR_UViG_3300035698_010197"
+                     /note="merged 33,810 bp element, Ga0374944_614632 1..29684
+                     + Ga0307928_10007721 3766..7891, offset
+                     contig1+25919=contig2"
+     misc_feature    7..327
+                     /locus_tag="ACELAKE_001"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=4.2 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 33.6 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     Cannot assign any function. The TIGR03057 GA pass, the
+                     YhgE/Pip psiblast attractor and the HHsearch Prob 79 are
+                     all compositional artifacts of the same tandem repeat and
+                     must not be annotated. The foldseek and HHsearch negatives
+                     are uninformative (unusable ESMFold model; Neff=1
+                     profile). NOTE phold NEVER SEARCHED THIS ORF — phold
+                     re-called genes with pyrodigal-gv and its CDS_0001 is a
+                     different ORF (81..566, minus strand, 161 aa); do not
+                     merge phold's CDS_0001 row here."
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:1q38-assembly1_A
+                     E=4.2 bits=22 qcov=0.35 [Homo sapiens]; ESMFold mean
+                     pLDDT=33.6; consensus[4_still_hypothetical]
+                     streams=context;blast"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MKNWTLFFRLRVNRVIQCKITYPPYYALRLLLDDSKLLLDGPSE
+                     LDDDSSELDDGSSELDDGSSELDDGSSELDEGIRLLLDGSSELDDGSSELDDDDIRLL
+                     LEDG"
+     CDS             complement(566..1000)
+                     /locus_tag="ACELAKE_002"
+                     /product="CheY-like response regulator, receiver (REC)
+                     domain protein"
+                     /note="CANNOT CLAIM: Cannot claim an operational
+                     two-component system. This is a RECEIVER DOMAIN ONLY: no
+                     DNA-binding or other output domain is detected anywhere in
+                     the 144 aa (foldseek tcov 0.54 against full-length
+                     regulators), and NO cognate histidine kinase is called
+                     anywhere on the element. PGAP --cut_ga does not pass for
+                     any of the 36 named RR families, so it cannot be assigned
+                     to a specific system. The phold VFDB (RegX3) and CARD
+                     (vanR) hits are REC-fold echoes, NOT virulence-factor or
+                     AMR calls; the DefenseFinder Detocs/Pycsar/Thoeris hits at
+                     E=4e-2..7e-2 are REC/HTH-fold echoes and are not a
+                     defence-system"
+                     /inference="Pfam:Response_reg E=6e-12;
+                     phold/foldseek:PHROG8810 E=1.311e-07 qcov=0.92;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P39663-F1-model_v6
+                     E=3.2e-10 bits=341 qcov=0.83 [Synechococcus elongatus PCC
+                     7942 = FACHB]; ESMFold mean pLDDT=80.9;
+                     consensus[1_confident]
+                     streams=hmm;blast;foldseek;hhsearch;phold"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MGKVLVVDDDKSYRDMLALQLRKKGHEPVLAADGQEALEKANPN
+                     QEALVIDLQLPDGGGCDFLAKLRAKGITAFAILVSGDLREEYVEGCELLDVFDVHQKG
+                     NGGLSRLLSSINAAVDFTNHAKEAYELVGALSGNNGKVCEAS"
+     misc_feature    complement(1012..1497)
+                     /locus_tag="ACELAKE_003"
+                     /product="hypothetical protein"
+                     /note="CANNOT CLAIM: The clean 3Di and the deep-database
+                     Neff=1 make this a genuine sequence singleton, but that is
+                     NOT evidence of absence of function. Two caveats bound the
+                     negatives: phold's 3Di Shannon entropy is only 0.72 bits
+                     (near-single-state, likely all-helical), so foldseek has
+                     almost nothing to discriminate on regardless of
+                     confidence; and the HHsearch Prob 72.5 is inside the
+                     Neff=1 composition null (shuffles of queries in this class
+                     reach Prob 73-81). The C-terminal-TM + N-terminal-coil
+                     topology is also the i-spanin/SNARE architecture but that
+                     is a shape, not a function. ESMFold pLDDT 53.3
+                     (borderline)"
+                     /inference="ESMFold mean pLDDT=53.3"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MAPNNSASDTSILNGGFFQYFKSGFEELERRVRGIENTQAAAKA
+                     ENTTKVELTCKPNSTALRDLAKVCSSLHTNFKLLDQRVTDIATHTPYNGNGKSNSTSK
+                     TTASNNEQVQQTLGKLTQHMVDTDAQVGRSYMVYAALLGALISALTSGIVAAVIAVYF
+                     K"
+     misc_feature    complement(1552..1959)
+                     /locus_tag="ACELAKE_004"
+                     /product="hypothetical protein"
+                     /note="ESMFold pLDDT 49.1 - likely disordered or
+                     low-complexity; any structural call here is untrustworthy;
+                     CANNOT CLAIM: No function. The single foldseek
+                     'Lipoprotein' label is one member at E=6.7e-03 with TM
+                     0.456 (below the 0.5 fold line) and must not be quoted;
+                     PDB and AFDB-SwissProt top hits DISAGREE with it and with
+                     each other (SEC14L4/EphA7 vs Zonadhesin), both at tcov
+                     <0.3. The phold negative is UNINFORMATIVE: 3Di mean 31.77
+                     is the LOWEST of all 40 CDS and 39.3% of residues (53/135)
+                     were masked to X before the search."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q0WS06-3-F1-model_v6
+                     E=0.0029 bits=99 qcov=1.00 [Arabidopsis thaliana]; ESMFold
+                     mean pLDDT=49.1; consensus[4_still_hypothetical]
+                     streams=blast"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MPGKKVGEYAWGYMTPPAVYRVCTDSSGDISGDRDFVEALPFVI
+                     EMDQLDMAYNNALNIGIILQGLATNIRIEIYADMGAGDVADAAERWCLWELLTGITES
+                     EVHAYQNVPATPIKILVVGVSKGSVVVTESHSA"
+     misc_feature    complement(1989..2294)
+                     /locus_tag="ACELAKE_005"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=2.8 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: No function. The
+                     falling-Prob-with-deeper-profile behaviour is the
+                     diagnostic signature of a COMPOSITION ARTIFACT, not of a
+                     lost homolog, so the HHsearch 67.0 must not be quoted. The
+                     single foldseek TM 0.507 sits at E=0.20 and is a lead, not
+                     a call."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P0A2N9-F1-model_v6
+                     E=2.8 bits=26 qcov=0.72 [Salmonella enterica subsp.
+                     enterica sero]; ESMFold mean pLDDT=58.1"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MNAEQAQTEFLQKVYAPRFVEKLASAGIEIKTEEDLGAALETTA
+                     MLKLAREHEAKANPGTPVKEARDILKQAMFGEAERTNAVAFDKGLLEATTALLATSN"
+     CDS             complement(2362..3288)
+                     /locus_tag="ACELAKE_006"
+                     /product="Major capsid protein, HK97 fold"
+                     /note="CANNOT CLAIM: Cannot separate capsid from
+                     encapsulin: the HK97 fold is shared, and AFDB-SwissProt's
+                     top labels for this query are encapsulin shell proteins —
+                     not resolvable at TM 0.59-0.74. The profile-HMM stream is
+                     the outlier and supports this only weakly (VOG01484 at
+                     E=4.2e-03 across 25,397 models, ~0.17 expected by chance
+                     element-wide); the call does NOT rest on it. No terminase,
+                     portal or prohead protease is called anywhere on the
+                     element — but CheckV puts this contig at 17.7%
+                     completeness of a ~191 kb parent genome, so that absence
+                     is weak. phold's 3Di mean is 50.4 (marginal) with 10.1%
+                     masked; the ca"
+                     /inference="phold/foldseek:PHROG2522 E=3.379e-16
+                     qcov=0.99;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-O31956-F1-model_v6
+                     E=1.9e-10 bits=228 qcov=0.99 [Bacillus subtilis subsp.
+                     subtilis str. 1]; ESMFold mean pLDDT=79.2;
+                     consensus[1_confident]
+                     streams=blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MNDPTTRMNNAVVLDQLAGSPDMVKQAQDTVTEFTRVKMREDGF
+                     WRKILPPLNISNDELDRQVDTDKPVRVVDKEPDSPAAASIPFGTLPMNEYILGPRYRV
+                     MFDRIVTPRFTKDVDELRTWDMDIRQVISDNSIKDMLAEEDGKAILAVNSLLVAQDTV
+                     LPLTGVAQWRAIDGGITRETWAESLKTLPRTPMHLEASTCLINNVTVKDIYKWGRDEI
+                     GGDLAEEILQNGFAERNLMGCRVLITIKRDLVPDSTQFQFAEPTKLGKFFVLEDSTMY
+                     IDRKAYMLEFFAYETIGSAIGNLAAIGRTDFV"
+     CDS             complement(3350..3886)
+                     /locus_tag="ACELAKE_007"
+                     /product="Phage head decoration protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.061 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: Not tier 1: there is NO curated support
+                     anywhere — every label is an automatic UniRef50 or PHROG
+                     annotation, all 6 nr subjects say 'hypothetical', and
+                     Pfam/VOG/PGAP/padloc give nothing. Profile-profile
+                     DISAGREES by giving nothing usable: HHsearch PDB100 best
+                     is 5wk1_K 'capsid stabilizing protein' at Prob 41.0 and
+                     PDB70 5WK1_M at Prob 32.6 (RE-VERIFIED by me: Neff only
+                     2.54) — deep noise, so the profile axis neither confirms
+                     nor refutes. phold's 3Di for this CDS is LOW-CONFIDENCE:
+                     mean 38.63 with 24.7% of residues (44/178) masked to X, so
+                     134 unmasked residues carry that hit. The synteny argume"
+                     /inference="phold/foldseek:PHROG766 E=5.476e-08 qcov=0.98;
+                     foldseek/ESMFold(calibrated,mode3):pdb:8phq-assembly1_CO-3
+                     E=0.061 bits=57 qcov=0.86 [Borreliella burgdorferi B31];
+                     ESMFold mean pLDDT=60.6; consensus[2_probable]
+                     streams=blast;phold;foldseek"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MSTPAQMFDRRLNPVKGWPSPYALDKALEMTEGEYIKAGMVMHI
+                     DPVTSKFRRGLPGKQIPVFAWNAEGDFDAAGVDDGNISNYGNKKGLSGLVGLGPYEVE
+                     STEFVSGENYPPNLPLRVNNIGDDKGKVQPGEFYTETVVGVVSDGQLTNAHNKDVVRF
+                     WTYFLPATGSEPTSSSSA"
+     misc_feature    complement(3925..4296)
+                     /locus_tag="ACELAKE_008"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.5 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: No function. phold is the only stream
+                     offering a label and it is RELAXED-THRESHOLD ONLY and
+                     unvalidated: PHROG 2976 'head maturation protease' at
+                     E=8.7e-02, 136 bits, absent at the default 1e-3, with NO
+                     null model behind it (the phold stream ran no
+                     composition-matched decoy for its seven relaxed-only
+                     calls). E=0.087 with 40 queries is at chance expectation.
+                     The syntenic argument (3' of head decoration + major
+                     capsid) is the only thing raising it above noise and is
+                     not evidence. At 123 aa this is near the
+                     structural-detection floor."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q2GA28-F1-model_v6
+                     E=0.5 bits=61 qcov=0.63 [Novosphingobium aromaticivorans
+                     DSM 1244]; ESMFold mean pLDDT=65.0"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MSENISVRPDFLQKVIGLTEAVKGIMDKRASAEKAIRAKATEAV
+                     TQLAKKGYVEADQTNAMVEGFVTEPNRALEALTKMAEQVTHINEVASVGAAAEKEASS
+                     SDGSTIKDSDRIWNEGFGLQQ"
+     misc_feature    complement(4342..5619)
+                     /locus_tag="ACELAKE_009"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=3.6 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 45.8 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     The net -55.5 charge is a hard measurement; the
+                     scaffolding-protein / DNA-mimic reading built on it is
+                     inference from charge plus position in a head-gene
+                     neighbourhood and is NOT evidence. The foldseek negative
+                     is uninformative (ESMFold pLDDT 45.8, likely disordered).
+                     945 IMG/VR homologs means this family is real and merely
+                     unrepresented in structure databases — do not report it as
+                     dark matter."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P87061-F1-model_v6
+                     E=3.6 bits=23 qcov=0.48 [Schizosaccharomyces pombe 972h-];
+                     ESMFold mean pLDDT=45.8; consensus[4_still_hypothetical]
+                     streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MPGTDQKTYGAVLAEIDEYLGDLKEKRASSEDATTHPVQSVDDQ
+                     TQDTGEGSRSSENTSDVKSDILGGDIDSASGTDAETPNKAVAMTDAAATGEDPANETA
+                     STKGTKEDGTTSHPANAEDVGEKYSSFKDLESAINVDPEKVAADLGNSLMADIAVLMG
+                     DMGKKAATPADVVPAVKTPAVEAPAKDEDAAAKEAEQAGYDAAAAVYESSEKTAEFIK
+                     QIEKEAEADAELLASYYVGLVKGAMGSEDEIPANEVAEGEAEGTSEGEGAELPPEDVS
+                     ALAAAAEGEGLPGEEAMAGGMPGEEMAMGPEGIPPEALAEGLGAEEGMGAEGDMGALG
+                     GAGEEEVVQALSEALAEAGVSPEELAQAVAAEQSGMQVEASVKTAAIKSARQSVERIE
+                     GYRKLEKEGKAVKKASIELKYQVRQMIREYLGR"
+     CDS             complement(5663..8257)
+                     /locus_tag="ACELAKE_010"
+                     /product="Intein-containing protein: an internal intein
+                     carrying a LAGLIDADG/DOD-type homing endonuclease at
+                     approx. residues 150-535 of 864. HOST protein identity
+                     UNRESOLVED (ribonucleotide reductase large subunit vs DNA
+                     polymerase III alpha)"
+                     /note="CANNOT CLAIM: THE HOST PROTEIN IS NOT SETTLED.
+                     Three mutually exclusive candidates: (a) VOG00181 RIR1
+                     ribonucleotide reductase large subunit E=4.8e-19 / 67.7
+                     bits and phold PHROG 3987 'RNR large subunit' (1081 bits
+                     E=1.9e-27 but qCov only 0.44, category vote 0.61 not
+                     unanimous); (b) VOG00237 'Modification methylase StsI'
+                     E=4.8e-19 / 68.4 bits — TIED WITH (a) WITHIN 0.7 BITS OVER
+                     THE SAME RESIDUES, and neither canonical Pfam family fires
+                     at E<1e-3 (no PF00317/PF02867 RNR, no PF01555 MTase) and
+                     PGAP's 16,143 models give nothing; (c) hhsearch assigns
+                     q10-132 to the E. coli DNA polymerase III alpha PHP domain
+                     ("
+                     /inference="phold/foldseek:PHROG3987 E=1.937e-27
+                     qcov=0.44;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P9WFP7-F1-model_v6
+                     E=1.5e-22 bits=761 qcov=0.45 [Mycobacterium tuberculosis
+                     H37Rv]; consensus[1_confident]
+                     streams=blast;foldseek;hhsearch;hmm"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MDKLILSGSYDFDEPSLKLMDIHSRGVDRAWMQKRAAVLTGELD
+                     GLRPSKGKAYIHLIALGDGESWGANRNADYFSKQANIDNHKTFVTNGHLFMHHQNKDP
+                     EKAVGFVKFSAHNDMMSRVELIVEADESKCRNEIEKVAREDPEAMQGVSMACVTDPNY
+                     PVLTIDGYKPISQVKQGDKVWTHEGRWQKVTNINRRQYTGEVCKFSINGLPLPLEVTS
+                     DHLMMSKVFAGVLGQTTAKAASYFNSPRESEAASSDWAHAEHIDVGDQFMYRAVTEYP
+                     GYGKIDNTDLSKIMGYYLAGGSLQYNKDKACIVNFSCNLDDSLLRDLPRITYKLWPDI
+                     TCSIKPAYSSTKGCSVNLFSTHLAEFIKKMIGVGCKGKVICPEIFNANEDVKLAFLGS
+                     WLDGDGWFDKEGGHWPIASVNLALQGRDLLASIGVGASIYCIDHEKCATSGKSGSKKE
+                     YTLNISVIDGDVLIPWSDKAAGSKYELGGERKMPTALRACLTEDDYAYRIKSVERRFV
+                     ENCPTYNIEVENDESYSLAGMASHNCRVSHDICSICGNKARTREDYCTHMKKMAGQIL
+                     SDGRQVCVDNPSPTFFDISWVFRPADRIAYGLRKVASSDIVTGAELAETEGLYLPKSI
+                     IPSGQASKHAGFKRAVLRKLCDIEKQIDGAVKGIDFNGDGSQLIKLRGAFSPEVSSTT
+                     QEKEAVSRLEKENGNRLSYMLTGLAKSAVSLSVEDFLKVVMGEKAASIDEGSVKKELP
+                     GIYTKLTDEGLGDEICSDGTYDPGSSIAGLPKEVEAAINSMIPGMSLSEAPVQKRVTI
+                     ISIRKLSKPELTRPSRICSIKEATAECATEALAKEYAKYKLSLLADLTKRGDSDLSIG
+                     LGVLQNYV"
+     misc_feature    complement(8259..9263)
+                     /locus_tag="ACELAKE_011"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.85 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: No function. phold's 'tail length tape
+                     measure protein' (PHROG 28, 170 bits E=2.2e-02) is
+                     RELAXED-THRESHOLD ONLY, has no null behind it, and TMP is
+                     the single most promiscuous structural assignment in phage
+                     biology — any elongated helical protein returns an E~1e-2
+                     TMP hit. CDS_11, CDS_12 and CDS_14 are three consecutive
+                     ORFs all called TMP-like at E=1e-2..5e-2 only in the
+                     relaxed run; that block must NOT be promoted to a tail
+                     module without orthogonal evidence. High pI/Gly-rich is
+                     not a nucleic-acid-binding call. ESMFold pLDDT 50.9, so
+                     the structural negative is weak."
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:6bl6-assembly1_A
+                     E=0.85 bits=26 qcov=0.99 [Salmonella enterica subsp.
+                     enterica sero]; ESMFold mean pLDDT=50.9"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MQVAEAKETAIKLASIMKESKGSLSKAMNTSPGSAAMYGGLGGA
+                     ALGGLGGGLSAWLQNRNIGREALMGALLGGGVGAATGYGGKKLLNFTEKSLDAPPGYV
+                     EPETPERVKNIKALSEAGMELAGDAAGVGLKVGVPIARTGVDAANWVSKSPLATGLGL
+                     GGTTLGAAKLRGRSAMPENIDKALTSVSRDRSRLKGMGDSVHGYGKELARLGDEYATL
+                     LNLKNKPSSSVRGAAKGIVKGRTPKLQQAPKPYIPGVSSRLPAVIPSPPSRGARIVKS
+                     IKDILSKRRAVSALSGRVKRRLPGSMPMGGKSKAVLALSAMLTLLSSYKGAKDLIRGK
+                     "
+     misc_feature    complement(9273..10559)
+                     /locus_tag="ACELAKE_012"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.57 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 44.8 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     Do NOT quote a fold for this CDS (TM 0.197). Two
+                     attractive-looking labels are both artifacts: (1) the raw
+                     out/vog.tbl lists VOG12608 'putative alpha 1-3
+                     fucosyltransferase' at E=1e-4, which reads like a real
+                     call — that file is hmmsearch with the 40-protein file as
+                     the target DB, so Z=40 and E is deflated by ~3 orders of
+                     magnitude; correctly normalised as hmmscan over Z=25,397
+                     it is E=0.066, i.e. noise. (2) phold gives 'tail length
+                     tape measure protein' but with a DIFFERENT PHROG winning
+                     in each of two relaxed runs (8892 vs 1533) at fident
+                     0.129, which is itself evidence the assignment is uns"
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P0CV09-F1-model_v6
+                     E=0.57 bits=30 qcov=0.56 [Plasmopara viticola]; ESMFold
+                     mean pLDDT=44.8; consensus[4_still_hypothetical]
+                     streams=blast;foldseek;hhsearch"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MSEETRISSTAERKLVNSVKKAIDMVNDGTDPNTAIAKMAEDQN
+                     YGPDFVNRMVEIYNTSRALAHYKKASAKDKANDFPIASAEEVVSGLYPDKEVKPIEQV
+                     KLSSLDLMSVKNDHTPSFEKAAHYLRDGDSLARKALNTRADLRRRSDTLRTDYAAAEM
+                     GRKTAFCKLAEYFRAPGHTPFEEVDTRVRGHFGKVGELIMDAAWCQIGAMQKVEKRGS
+                     NPTKPTLCDIKQEPYKVVESLIGISTDVNEKTAAWKVAKDDYDVFSTELADRYKAKDP
+                     EQLKKEAIGLPFDMRTALNTAAGGIMAGSVQDKSTDAVKRMLSDLEDPVHKSRLRSIQ
+                     SEAVINDMMTSDPVISRYDPSDVVEAYNSISQMAPRGVMQPAILRGYLRRMLEGSDTL
+                     EPFEIKQLADTETSIQPPKISPGGTDNPLESLAGIK"
+     misc_feature    complement(10570..11562)
+                     /locus_tag="ACELAKE_013"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=3.5 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 43.3 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     No function. The HHsearch Prob 81.9 is on 10% query
+                     coverage with a 16-point disagreement between the two
+                     structural DBs — reject. This is the single best
+                     Cas-family scoring CDS on the whole element (cas1 at 9.7
+                     bits, padloc --max, no threshold) and that is still ~280
+                     bits below the positive control, so it is NOT a cas gene.
+                     psiblast drifted (Bray-Curtis 0.53, median id 27.7 ->
+                     16.1)."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q9LD43-F1-model_v6
+                     E=3.5 bits=23 qcov=0.96 [Arabidopsis thaliana]; ESMFold
+                     mean pLDDT=43.3; consensus[4_still_hypothetical]
+                     streams=blast;hhsearch"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MVSSNFKLEYVAPGPLVVQRGDPTMSRGAIPADLLYSKLDNFMQ
+                     RDDMPDWRWDFAKEIADNISTVDSFKPKPYHDQIAVNMALPYLTSYNEKSNTFDGEEE
+                     LAYTFPELYWAHKTYEPNLDKYYKQMMLECMIVADIPRPEIATRMRTTPDAIWAYEKI
+                     FFDVRDRLDSRDWMYEKIFRGSFGMVGTRQFEDGFWKMFSWKHMLGREGLKIVIEYGE
+                     DMSKAFSDKLNDIGRKRMAMNSLFAVFTQVPNRFNAEEILQSYHRLLELEDDKEKNAG
+                     NIQNQYNHLLSAISESFTLARHDDNLPVVEARAAEEYSAALMAVEASVVPPVME"
+     misc_feature    complement(11555..12223)
+                     /locus_tag="ACELAKE_014"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=5.6 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 33.8 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     IMPORTANT NEGATIVE TO STATE EXPLICITLY: THERE IS NO
+                     ENDOLYSIN CALL ON THIS ELEMENT FROM ANY LIBRARY. The raw
+                     out/vog.tbl shows VOG00476 at E=2.0e-4 with the
+                     description 'sp|P03726|EXLYS_BPT7 Peptidoglycan
+                     transglycosylase gp16', which would naively be annotated
+                     as the phage lysin — correctly normalised (hmmscan,
+                     Z=25,397) it is E=0.13, i.e. pure chance. Anyone reading
+                     out/vog.tbl directly will over-annotate this CDS."
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:4h63-assembly1_H
+                     E=5.6 bits=15 qcov=0.89 [Schizosaccharomyces pombe 972h-];
+                     ESMFold mean pLDDT=33.8"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MLLILILKSQQAKESTMNKFAVEVGYSISKIVKKATPEKERTMN
+                     SLTITKKSGTAAEILENLKSTGNEVYKEMNNAISSELFGESSPRVFATHKGGEPYQYD
+                     IATTKPGDPLRAPEVGTTLGGIGGLGVGGVAGAGAGGLLHYLLASNKNRGFKDYLLSM
+                     LAGGGAGALGGGALGATAGLGLGKARLKQHEGVMEYIQRKNIRKQGSAPIITTADMWD
+                     NLNG"
+     misc_feature    complement(12186..14831)
+                     /locus_tag="ACELAKE_015"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.17 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: The 'KOW domain-containing protein /
+                     NusG-Spt5-like transcription elongation factor' reading is
+                     a FLAGGED HYPOTHESIS, NOT A CALL, and is deliberately not
+                     in the final call. It rests on a single automatic UniRef50
+                     annotation (UniRef50_A0A0F9U9D4, 31.0% id, E=5.2e-100)
+                     that is 1 of 16 member labels in the foldseek hit set and
+                     is not the top hit in either stream; foldseek's own TM for
+                     that family is 0.102 with ESMFold pLDDT 32.9, so this is a
+                     sequence/3Di family assignment and NOT a fold assignment.
+                     The architectural argument (the element encodes its own
+                     multisubunit RNAP at CDS_19+CDS_25) is a P"
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q8TED9-F1-model_v6
+                     E=0.17 bits=22 qcov=0.79 [Homo sapiens];
+                     consensus[4_still_hypothetical]
+                     streams=blast;foldseek;hhsearch"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MPESTFERAFSDLAHASLRDKAPGLTDYLVGFQMIDKNDEDTHA
+                     VGVFGFKTGDQWLYAPVFFLNGSLKGTDLLYVKSQDLFVPLQDNWVNYLLSRQPYILG
+                     APEPKSENELGIIGPDFRVFSESPSNGGTKWASVIPTKSIQPWARPFMPVYIDMIENG
+                     SSKHASVKDKLDLSNVVKEHPEVLETLLGTMKENVKFAEAVMQFYDVKDLTPNLSEMH
+                     KSAEEYGIGDSQTSNAFEPKMVCPSCNFVLDVPPDSDIKKCPNCGVALPDGAAVVEVK
+                     EAVRLDPYTQSGKDPMDIINSLGTFPKGRRHLNNGFDGLSKLAGVADEPRLPVEPVVI
+                     EGFTNEDPPSILADGPEPQLTTSEKEKLRSGEIVIRDHRTNTSKVYNAEFERKLANPT
+                     ETGVYEVLDCTGKFKQCLVICNPKTIGRGRTAGVCVLVTEDKEYGLFRNIDIYTRSME
+                     DALDSLSKRSMEWYDKASELSSMKTGNMYVAFDEAGVGTIPFKFLMSTSSNDGTTDYR
+                     VCQKTELRCVGLSIMKTDNSYLNDKRHVQVDNTPDYGATPNEDMSWEEEKARGYSDYE
+                     LSESRGILESDREGISKFHVLGGSSLVPKGLCRVIDLGPVRRGTGKGKGYDKTVKIFS
+                     PGTIADAESYILKLGAEVMDVRASGPEIIIDSDKGQKVLRKNAALKHLVLDWGLGETD
+                     ARDLVKYASRKTDRYYVKRAQPESELIRTAPGGPSINIDSNSSPADGTPPGVPVQNED
+                     TRFEQVPGMVPDAGNRDAYKLLDDPEVQQALAAAEKGQKEVFDTSVVGGLVKAVDVNS
+                     LVNDMIPDIIKGMDRVGRILFMFYWHNEQFRDRYGRQDMMDLEDSLRNMFSGVGDLAL
+                     FMKQKTIEPNPGTDAIDINLEKPAG"
+     CDS             complement(14889..15674)
+                     /locus_tag="ACELAKE_016"
+                     /product="Glycosyltransferase, GT-A fold (GT2 /
+                     GpgS-like)"
+                     /note="CANNOT CLAIM: TIER 3 BY THE MERGE RULE: only ONE
+                     independent method class supports this. foldseek and phold
+                     are both foldseek-based structural search and are NOT
+                     independent of each other. The profile-HMM stream (Pfam
+                     GA, VOG, PGAP, padloc) and the sequence-homology stream
+                     (six searches) BOTH return NO_HIT. HHsearch appears to
+                     agree (4y6n_A M. tuberculosis GpgS Prob 94.7 E=0.0088,
+                     5jqx/5jud GpgS at 94.6) but I RE-VERIFIED that its profile
+                     has Neff = 1 (No_of_seqs 1 out of 1) — a single-sequence
+                     query, where composition-matched shuffles of queries in
+                     this class reach Prob 73.3 and where the HH stream's own
+                     s"
+                     /inference="phold/foldseek:PHROG13607 E=1.082e-08
+                     qcov=0.59;
+                     foldseek/ESMFold(calibrated,mode3):pdb:8one-assembly1_A
+                     E=4.3e-07 bits=155 qcov=0.78 [Homo sapiens]; ESMFold mean
+                     pLDDT=78.8; consensus[3_suggestive]
+                     streams=phold;foldseek"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MKSSSYDAIAVIVYQHSMPWLDVTLSALLTYKNEHKLGIILVEN
+                     IPNSSEGSKAAARAFVPLYLKKTGCHARIINCNISKIADPGARHAGGLAAGYAQAKEA
+                     PKVLFMDSDCIPIRDGWLDRMFDADADIVGPPSFHNLPDYTIPHAHPSLLLFNSELAG
+                     PPYWNGSFLQVRRHPDTGVKIFWDVCIGFTHRVGSRPDVSLKKLPQRCCTGHGYEYYR
+                     IDDIAIHMRGTTNVTKRKYPKDQKRGLLVLPEFNFYKQHTVKP"
+     CDS             complement(15682..16332)
+                     /locus_tag="ACELAKE_017"
+                     /product="Glycosyltransferase, TOD1/MUCI70 family (GT-A
+                     fold, DUF616)"
+                     /note="CANNOT CLAIM: Cannot assign a sugar donor or
+                     acceptor. The specific GT family is NOT settled: nr labels
+                     split between 'glycosyl transferase family 2' and DUF616,
+                     and HHsearch matches GT8/LgtC-type retaining enzymes — the
+                     consistent statement is GT-A fold with a DxD-type
+                     nucleotide-sugar site, not a GT family number. PGAP
+                     contributes nothing at either threshold. CDS_17 and CDS_18
+                     share their single best UniRef50 cluster and the same
+                     phold target, so they are one acquisition event and NOT
+                     two independent functions."
+                     /inference="Pfam:TOD1_MUCI70 E=5e-13;
+                     phold/foldseek:PHROG2456 E=4.698e-23 qcov=0.99;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q9FZ97-F1-model_v6
+                     E=1.7e-15 bits=502 qcov=0.99 [Arabidopsis thaliana];
+                     ESMFold mean pLDDT=95.4; consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MNAVYTAIIGGKDDLKVPKVIDAGLDYICFTDTPLPFKDKRYPW
+                     DVRHITPSHDPVRMARRIKIMTHEYVEGYERSLWVDGKVRIMGSVIPLFEKYDGQRFM
+                     AWQHWQRNCVYTEARVCKAMGKDTPSIIDAQIKRYTKSRYPADNGLIRSEVLFRNHNL
+                     DAVKKLGEAWWEEVRTSSRRDQLSFPFVAYRQEFVYLRNQSQREFKKYFTVYKHVR"
+     CDS             complement(16329..17054)
+                     /locus_tag="ACELAKE_018"
+                     /product="Glycosyltransferase, TOD1/MUCI70 family (GT-A
+                     fold, DUF616) — tandem paralogue of CDS_17"
+                     /note="CANNOT CLAIM: Same limits as CDS_17: substrate and
+                     acceptor undetermined, GT family number not settled.
+                     CDS_17 (15682-16332) and CDS_18 (16329-17054) overlap by 4
+                     bp on the same strand with the same Pfam domain, same VOG,
+                     same UniRef50 cluster and same phold target — a tandem
+                     duplication, i.e. ONE acquisition event. Note the internal
+                     inconsistency worth not over-reading: CDS_18 scores higher
+                     than CDS_17 on Pfam and phold but lower on VOG and
+                     foldseek TM."
+                     /inference="Pfam:TOD1_MUCI70 E=6e-20;
+                     phold/foldseek:PHROG2456 E=8.007e-26 qcov=0.83;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q9FZ97-F1-model_v6
+                     E=1.8e-15 bits=454 qcov=0.98 [Arabidopsis thaliana];
+                     ESMFold mean pLDDT=89.9; consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MNKIAMYTAITGGKNKLRAPIVRTAGVDYIAFVDDPSIKAVDVE
+                     VRQFNRPEVPILAAKYPKLFPHKLLPEYDISIWIDGGVSPTLDVTELVERALATDNLA
+                     FFKHPWRTCLFDEADACIHQGRINADEMRKQTSAYLSEGMSRKAGLMRGTVIFRRHGD
+                     PLVETAMDMWWEEVRDRTTRDQVSLPYVVRKSGVRCTTLPAGQYELYFNQARHKKFRK
+                     GDDRLNTSPKGKNSRKKYVRPIK"
+     CDS             complement(17056..18897)
+                     /locus_tag="ACELAKE_019"
+                     /product="DNA-directed RNA polymerase beta-prime subunit
+                     (RpoC/Rpb1-like), C-terminal module of a split phage
+                     multisubunit RNAP"
+                     /note="CANNOT CLAIM: phold DISAGREES and is wrong — see
+                     disagreements. Cannot claim catalysis: there are NO
+                     catalytic residues in CDS_19; the Mg2+-chelating aspartate
+                     triad is in CDS_25. Cannot claim that CDS_19 and CDS_25
+                     are one enzyme: that is INFERRED from complementary,
+                     non-overlapping RpoC coverage (CDS_25 covers RpoC 34-511,
+                     CDS_19 covers 572-939 + 1194-1282), and the two genes are
+                     2,040 bp and five genes apart — not demonstrated. Do NOT
+                     rank this call by TM: foldseek gives only TM 0.336-0.401
+                     despite E=4.8e-48, because this is a 613 aa multidomain
+                     subunit with ESMFold pLDDT 55.8 and the global
+                     superpositio"
+                     /inference="Pfam:RNA_pol_Rpb1_5 E=7e-18;
+                     phold/foldseek:PHROG25354 E=1.396e-32 qcov=0.99;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-A3DIZ5-F1-model_v6
+                     E=8.2e-20 bits=408 qcov=0.79 [Acetivibrio thermocellus
+                     ATCC 27405]; ESMFold mean pLDDT=55.8;
+                     consensus[1_confident]
+                     streams=hmm;blast;foldseek;hhsearch;context"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MRTTIGQLIINDALPEDMRDYSRTLDKNGIKALFKQLAEDHPEQ
+                     YKDVAQSLMQLGRKVSHWEGSSISLSDLKQSNIKKRIIPALQRHIDTIVNDNSIDQKE
+                     KDTRVVEAIAPFVSKMQTAVLKEGLEEGNNLAVYAASGARGNKSHLNQMRGSPLLVLD
+                     NKNEPVAVPIMNSYSDGLDPAELWAASYGVRAGYTNLKGATPKAGYFGKQLANAAHRL
+                     AISDTKPQEGTGLPVQANDPDNEGSVLADDYGVYKAGTVLTPKVIRQISKNNDEILVH
+                     SPISSVSPGGGIPQLAAGYREKGGFVPIGDNIGIAAAQSISEPLAQAAISSKHIAGVA
+                     GGGGKGATAEAQAGFDVVNRLANIPKTFAGKATVADMDGTIAKIEEAPQGGWFVFIGD
+                     QSHYVSPERNLSVKSGEHVEAGDALSDGIPNPAEIVKHKGIGEGRRYFMERFYRTLQD
+                     SGVPVHRRNVELISRALINHVRVTNSNSMAGSLPDDIVEYDDMASSYAPRPGSSAVTP
+                     SRARGKYLEQPVLHYSIGTRITPRVMTRMKKFGVKQLMVHNDEPQFVPEMQRAVDVMG
+                     KDPDWMVQLAGFQLKKNLLKSVHRGAKSELSGTSYIPQLARGADFGR"
+     misc_feature    complement(18899..19498)
+                     /locus_tag="ACELAKE_020"
+                     /product="DUF5320-family protein — domain assigned,
+                     function unknown"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=2.1 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 49.8 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     THIS IS NOT A FUNCTIONAL CALL — DUF5320 is by definition a
+                     domain of unknown function, which is why feature_type is
+                     misc_feature and not CDS despite the Pfam --cut_ga pass. I
+                     am flagging the tension with the lab colour convention
+                     explicitly: CLAUDE.md §5.3 defines CDS/BLUE as
+                     'characterised: Pfam/SwissProt/structural hit', a
+                     method-based criterion this CDS meets, but the task's rule
+                     is function-based and a DUF is not a function. Treat as a
+                     DOMAIN-FRAGMENT call, not a whole-protein assignment: 175
+                     of the 199 residues are unmatched by anything in four HMM
+                     libraries, and the sequence echo covers "
+                     /inference="Pfam:DUF5320 E=2e-08;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P9WL40-F1-model_v6
+                     E=2.1 bits=35 qcov=0.36 [Mycobacterium tuberculosis
+                     CDC1551]; ESMFold mean pLDDT=49.8; consensus[3_suggestive]
+                     streams=hmm;blast"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MPRGDRTGPAGQGPLTGRGLGGCVLAPIIKKELTDSETDDEKDK
+                     KDKKDKKDESKGTKLTKAMKAAMYDGTLGPNKEKKNPKVGGKSLDFTPYMRKNAAEFE
+                     SGVKDYCYRTGLNPEAVMARIKEAAPLQPTLGVQTPIAAQEPAAPIQASAPANKPMQP
+                     VLPLSPLAQALGGPGPLSMPKPEEMPQKYTQPALSQYRR"
+     misc_feature    complement(19482..19739)
+                     /locus_tag="ACELAKE_021"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=2 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: No function. The foldseek TM 0.786 is at
+                     E=2.8e-03 against 241M targets with qcov only 0.60 (40% of
+                     the query unmatched) and every target label is
+                     'uncharacterized' — it establishes a real family, not a
+                     function. phold's PHROG 16759 hit is relaxed-threshold
+                     only (E=3.4e-02) with fident 0.581 over just 42 of 85
+                     residues, and PHROG 16759 carries no function. Any
+                     'RNAP-associated / omega-like' reading is positional
+                     inference from operon membership only.; alternative GTG
+                     initiation codon, translated as Met"
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:1c53-assembly1_A
+                     E=2 bits=28 qcov=0.40 [Nitratidesulfovibrio vulgaris str.
+                     'Miya]; ESMFold mean pLDDT=65.3;
+                     consensus[4_still_hypothetical] streams=foldseek;hhsearch"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MPARSKAQFRFMKGVERGGIKAPGLSKSEAKEYTSGQSPKGLPD
+                     RKTKKKAAKPKNKITRAMKAAMYDGIFNYNKDKEVYDATRR"
+     misc_feature    complement(19749..19982)
+                     /locus_tag="ACELAKE_022"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.15 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: THE ANTITOXIN LEAD IS DELIBERATELY NOT THE
+                     CALL. It comes from ONE stream, is unreachable with the
+                     specified profile, and sits in the SUGGESTIVE (70-95)
+                     band, which the HH stream's own stratified convention says
+                     does not license a homology call. The HH stream itself
+                     states it 'needs an independent method before it is
+                     quoted'. Two independent Phd structures at the top with
+                     0.57-0.60 coverage is what makes it worth recording at
+                     all. A P1-Phd-like antitoxin would be a new functional
+                     element type on this element and should be tested, not
+                     assumed. At 77 aa this is below the length where profile
+                     HMM"
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q9ZDI0-F1-model_v6
+                     E=0.15 bits=44 qcov=0.74 [Rickettsia prowazekii str.
+                     Madrid E]; ESMFold mean pLDDT=57.9;
+                     consensus[4_still_hypothetical] streams=hhsearch"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MHVTLKNNVLTDPPIQLISVDTILVSDEHDNPIFIAIQQNDNNV
+                     MAISANDPKFEQILSELPISKRKVKIVREASIT"
+     misc_feature    complement(19982..20698)
+                     /locus_tag="ACELAKE_023"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=6.2 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: Do not annotate anything here. THIS IS THE
+                     CLEAREST CASE ON THE ELEMENT WHERE HHsearch Prob ALONE
+                     WOULD MISLEAD: PDB100 4bxt_H gives Prob 92.7 but over only
+                     20 aligned columns = 8% query coverage, against a viral
+                     phosphoprotein tetramerisation coiled-coil, and PDB70
+                     disagrees at 80.8. UniRef30 gives Prob 99.6 E=6.5e-19 over
+                     68 cols to X0VI15 — a real low-complexity family, not a
+                     function. The 'linker/spacer' functional reading is not
+                     supported; only the compositional description is."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q8N6M0-F1-model_v6
+                     E=6.2 bits=34 qcov=0.56 [Homo sapiens]; ESMFold mean
+                     pLDDT=59.1; consensus[4_still_hypothetical]
+                     streams=blast;context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MSNIHDILIKAAKVGMESFSKKAGDKEAFVPMPGGAAPPPMPAD
+                     PAMGGAPMGGAPMGGAPMGGAPMDPAMMGGMPPMDPAMMGGAPMDPAMMGGMPAGGPG
+                     MEGATSPLDPATLEAVRQVVREEMGGSGGEAAAGGGEKPKASGKVAVEERLTSIEQGL
+                     SKILGMLVGAGALPGSDIMPPSTEVTEAVAPPVPAGEMGSPVDETPQDAQKYAEVEQP
+                     ISKADMLAEAIRTLRGRKQL"
+     misc_feature    complement(20708..20863)
+                     /locus_tag="ACELAKE_024"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=4.1 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 48.3 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     51 aa is below the practical length floor for every method
+                     used here — profile HMMs, BLAST against nr, 3Di structural
+                     search and profile-profile comparison all lose power. This
+                     NO_HIT carries essentially no information about whether
+                     the ORF is real or what it does. The HHsearch PDB100 Prob
+                     81.4 must be rejected: PDB70 puts the identical profile at
+                     34.9, a 46-point disagreement, and the single-sequence
+                     shuffle null for a query of this class reaches 81.4."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q92JL6-F1-model_v6
+                     E=4.1 bits=25 qcov=0.96 [Rickettsia conorii str. Malish
+                     7]; ESMFold mean pLDDT=48.3"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MAEDNKVHPVDAARLVFADHKRMQDKMATLENFNLIRTTQYWVR
+                     GRSQRKA"
+     CDS             complement(20938..26310)
+                     /locus_tag="ACELAKE_025"
+                     /product="Single-polypeptide multisubunit RNA polymerase:
+                     fused beta (Rpb2) + beta-prime (Rpb1) catalytic core with
+                     an intact Mg2+-binding aspartate triad, interrupted by a
+                     522-residue in-frame insertion (candidate intein)"
+                     /note="CANNOT CLAIM: THE INTEIN IS A CANDIDATE, NOT A
+                     CALL. For: blastp HSP1 ends at q1180 <-> RpoC 465 and HSP2
+                     resumes at q1702 <-> RpoC 464, so residues 1181-1702 are a
+                     522 aa insertion splitting an otherwise continuous
+                     beta-prime alignment immediately after the catalytic
+                     DFDGDQ; Pfam Intein_splicing PF14890 covers the full
+                     155/155 model columns at ali 1316-1702; LAGLIDADG_3 sits
+                     inside it at 1482-1545; the insert ends Asn1702 followed
+                     by Thr1703. Against: PF14890 is SUB-GA (i-E 7.9e-05) with
+                     posterior accuracy only 0.57, LAGLIDADG_3 is i-E 0.05, no
+                     LAGLIDADG consensus matched by regex, and BLOCK A IS
+                     ABSENT — "
+                     /inference="Pfam:RNA_pol_Rpb2_6 E=1e-47;
+                     phold/foldseek:PHROG24349 E=1.280e-44 qcov=0.37;
+                     consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch;context"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MGAAGTCPATKSTERQCKAMCLGAAVLRGRGTILLFSYQLLRGA
+                     RLLCIIPLTVFYFSGRRRTRVPYDRVNPDVILAATKKLLGIRNGEAVPDDRDSLANQT
+                     FHGPEDFFKERIDKDAGGIGRNILWKSTFKGKLAAVPSGALTPQMESVLMRSGMGAPI
+                     EEINPLELMDQNLRVLRLGEGGIPSEQAIPDEARGVHPSQFGYIDPYRGPESSRLGVD
+                     TRLAANTYKGSDGQVYTDFRNVKTGKVERVSAPQSAQSTLAFPGEMSKPGNKVRAMVH
+                     GKMGYADKSEVDYELPHPTDMFNTSINMVPMVSATQGNRAFVAGKMFNQALPLKEPEA
+                     PLVQAETATKDVSFDEELGTQMGAIKADSPGVVVSTRSGKIKVSNHDGSTSEYEMYQS
+                     MPMNRKTTLNNTPVVRPGDVVSKGGLLARSNFTDAKGVAASGTNLRVAFLPYKGLTTD
+                     DAYVISESAAKKLNSEHLYTPSLELGKKVQHGLHKFVSLFPSKYNRTQLKQFDDDGVI
+                     KPGTRISRDDPLILAIGEGQEKGEGQWSQGIRTSKPKSQDRSVTWEHDMEGEVTDVVK
+                     GKDGIQVAVRAYAPMQLADKISDRFGGKGVVAKIIPDDKMPRDKAGRPYEVIQNPLTL
+                     PTRMNPAQVLEMQLAKIARKTGKPYKVPAFLEGSMVDYVAAELKKHGLEDTEAIYDPE
+                     VDREMSKVMTGEKFFMKLHHTAEGKWSARETAGYTSEGVPSSGGGEGAKMITNLGVNA
+                     LIGHNAWKVLRDTKLVRGQRNEDYWRTFRQGFAPPSPSVPLVYKKFIAQLRAAGINVN
+                     KKGSALHIMAMTDKDVDKVSKGEITRPETVTAKDLKPIKGGLFDRAITGGIGGTNWNH
+                     ISLAEPLPSPVMEEPIRRLLGLTKKDLEAVIAGRKPLHGKTGGSAVREALSRINIDRE
+                     TAAVTAEMRIAKGSRRDNAIKKLGYLKTAKEYGMHPRDWVVSKVPVLPANYRPISKIK
+                     DKTQIVSDANYLYQDLLYNNEALTGLRGELGESGVGDERLNLYKSFKAVAGLGDPVHP
+                     KLQEQGVQGMLKHVFGKGSPKRGLYQRRVLGSATDFAARGVITPNPSLDMDQVGLPEE
+                     QAWKLYRPFVIRRLVRRGMKSTDAATMVEDQDPKARLELIEEMEDRPIMINRAPTLHR
+                     YGMMAAFPKLVKGNTLQVSPITIGGFGGDFDGDQQINSLVINFSRSVIPLIESTMGVD
+                     WLKDRDMYSKDLGMSVDDAGMCCVVNLEDFPHLEEYVTKEGKNGRIDFHPVQEGIRVL
+                     AYNEKLGQVSWQPVSGWSKHYDRKLVFVNLRSGRQIITDDDPRAVYGISKGELELKRF
+                     TPGEAVRSCVLVPRKVSVIPPISDCNSYKVPDDCAAVGHRAHKLYDGIYLDDQFGYLI
+                     GAMCGGGWVSKTSYGDRQVNIAGLDNDIFEHLHKCIEAIIDGVVPEPSLTAQGKEDKN
+                     RCGYVFRVTYSSAALGRLLEPLIGHLDKNKHLPPFFLSGNESFRYGLLAGLMDTGGTI
+                     TVVKAKAKKCSQVQANFTTTSIRTAQEAQLLCASLSIKAKITPFVNNHGRSGYCMQLS
+                     AVDIKYSCLLEYMKCRYNVDNFSKVKIVDNSTVTMHNDIIPLPKEAGDVLKEILLADG
+                     SKRFEDEGTYKAAYTAVCRSLSTGYITRYTAIKCLALVPGRFESWRKIVDNKDVTWDL
+                     VESANHTESVETGYDLTVPKFETFMSVDGIILSNTMSYHLPVSEDAVDEAKRKMLPSR
+                     NLLSAQTFDVHYTPKQEYLLGLYQASSKKSKRRTTTFATKADAIKAYKRGDIGLGDPV
+                     VIKENE"
+     repeat_region   complement(26256..26715)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /rpt_unit_seq="TGAGAGGCAATGCAAGGTTTATTTTTATCCAGGAGTATAGTTAAGATTA"
+                     /label="CRISPR array (6 repeats, 5 spacers)"
+                     /note="460 bp. EXTENDS the deposited annotation at the
+                     transcribed-3-prime end: GenBank had 26321..26707 and the
+                     Geneious build 26321..26715; both stop after R5 and omit
+                     spacer 5 and the terminal repeat remnant R6. 49 bp repeat
+                     convention, equal to the 45-mer plus TCA. Architecture is
+                     canonical: repeats and spacers alternate and the array is
+                     bookended by repeats, so N spacers require N+1 repeats."
+                     /colour="50 175 110"
+     repeat_region   complement(26256..26272)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R6"
+                     /note="TERMINAL REPEAT REMNANT, 17 bp of a 49 bp unit.
+                     Matches the consensus at 16 of 16 over consensus positions
+                     2-17 then diverges completely; 23/49 overall against a
+                     21/49 best-of-1600-windows chance floor, so only the
+                     prefix is real. An exact 16-mer has about 4e-7 chance in
+                     this contig. No seventh repeat exists: best non-array
+                     match in 1,600 bp downstream is 22/49. Terminal-repeat
+                     decay at the leader-distal end is the expected pattern for
+                     a genuine array."
+                     /colour="50 175 110"
+     misc_feature    complement(26256..26310)
+                     /label="CDS start / array conflict"
+                     /note="The 1,791 aa CDS complement(20938..26310) has its
+                     start codon 38 bp inside spacer 5 and reads through the R6
+                     remnant. THE START SITE IS OPEN; the evidence is weak in
+                     both directions and two earlier arguments for moving it
+                     have been withdrawn. (1) SD: there is no Shine-Dalgarno at
+                     4-14 nt spacing upstream of 26,310, while the next
+                     in-frame ATG at 26,253 has GAGG at 12 nt. But 5 of 16 CDSs
+                     on this contig (31 percent) have no SD, INCLUDING vap
+                     itself, the HMM-confirmed gene the VIPR call rests on - so
+                     absence of an SD is common here and carries little weight.
+                     And that GAGG lies inside the R6 remnant, whose consensus
+                     contains GAGG, so any ORF starting just past a repeat copy
+                     scores one spuriously. (2) WITHDRAWN: an earlier note here
+                     claimed GC-by-codon-position separates the two starts
+                     (54/44/48 versus 55/49/51). Those figures were computed on
+                     the truncated 130 aa call in the 7,891 bp contig frame,
+                     not on this 1,791 aa CDS. Recomputed correctly the two
+                     variants give 55/42/48 and 55/41/47 - indistinguishable.
+                     The GC argument does not hold. What is solid: the ORF has
+                     zero internal stops over 1,791 codons so the gene is real,
+                     and only the start is in question. NOT moved in this
+                     file."
+     misc_feature    complement(26273..26316)
+                     /label="spacer 5"
+                     /note="Spacer 5, 44 bp. crRNA 5-prime tag (last 8 nt of
+                     upstream repeat copy R5) = TAAGGTTA. Carries a period-5 G
+                     ladder: 8 of 9 in-register positions are G at phase 0,
+                     p=0.014 (best base by phase, Bonferroni x20,
+                     own-composition null). Zero of 589 natural CRISPR spacers
+                     reach this; 5 of 5 spacers here do."
+                     /colour="70 130 235"
+     repeat_region   complement(26317..26365)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R5"
+                     /note="Full 49 bp repeat copy. differs from the majority
+                     consensus at position(s) 46"
+                     /colour="50 175 110"
+     misc_feature    complement(26366..26409)
+                     /label="spacer 4"
+                     /note="Spacer 4, 44 bp. crRNA 5-prime tag (last 8 nt of
+                     upstream repeat copy R4) = TAAGATTA. Carries a period-5 G
+                     ladder: 7 of 9 in-register positions are G at phase 0,
+                     p=0.078 (best base by phase, Bonferroni x20,
+                     own-composition null). Zero of 589 natural CRISPR spacers
+                     reach this; 5 of 5 spacers here do."
+                     /colour="70 130 235"
+     repeat_region   complement(26410..26458)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R4"
+                     /note="Full 49 bp repeat copy. exact match to the majority
+                     consensus"
+                     /colour="50 175 110"
+     misc_feature    complement(26459..26492)
+                     /label="spacer 3"
+                     /note="Spacer 3, 34 bp. crRNA 5-prime tag (last 8 nt of
+                     upstream repeat copy R3) = TAAGATTA. Carries a period-5 G
+                     ladder: 6 of 7 in-register positions are G at phase 0,
+                     p=0.068 (best base by phase, Bonferroni x20,
+                     own-composition null). Zero of 589 natural CRISPR spacers
+                     reach this; 5 of 5 spacers here do."
+                     /colour="70 130 235"
+     repeat_region   complement(26493..26541)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R3"
+                     /note="Full 49 bp repeat copy. differs from the majority
+                     consensus at position(s) 8. Position 8 is the merge SNP at
+                     26,534 (contig1 versus contig2); it is NOT the first base
+                     of spacer 3."
+                     /colour="50 175 110"
+     variation       26534..26534
+                     /note="contig1 G / contig2 A - first base of spacer 3"
+                     /compare="between the two Ace Lake contigs"
+                     /colour="70 130 235"
+     misc_feature    complement(26542..26578)
+                     /label="spacer 2"
+                     /note="Spacer 2, 37 bp. crRNA 5-prime tag (last 8 nt of
+                     upstream repeat copy R2) = TAAGATTA. Carries a period-5 G
+                     ladder: 7 of 7 in-register positions are G at phase 3,
+                     p=0.013 (best base by phase, Bonferroni x20,
+                     own-composition null). Zero of 589 natural CRISPR spacers
+                     reach this; 5 of 5 spacers here do."
+                     /colour="70 130 235"
+     repeat_region   complement(26579..26627)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R2"
+                     /note="Full 49 bp repeat copy. differs from the majority
+                     consensus at position(s) 4, 5, 38. This is the degenerate
+                     copy already flagged in the lab record."
+                     /colour="50 175 110"
+     misc_feature    complement(26628..26666)
+                     /label="spacer 1"
+                     /note="Spacer 1, 39 bp. crRNA 5-prime tag (last 8 nt of
+                     upstream repeat copy R1) = TAAGATCA. Carries a period-5 G
+                     ladder: 7 of 8 in-register positions are G at phase 0,
+                     p=0.052 (best base by phase, Bonferroni x20,
+                     own-composition null). Zero of 589 natural CRISPR spacers
+                     reach this; 5 of 5 spacers here do."
+                     /colour="70 130 235"
+     repeat_region   complement(26667..26715)
+                     /rpt_family="CRISPR"
+                     /rpt_type="direct"
+                     /label="R1"
+                     /note="Full 49 bp repeat copy. differs from the majority
+                     consensus at position(s) 48"
+                     /colour="50 175 110"
+     gene            complement(26819..27298)
+                     /gene="vipr"
+                     /colour="220 40 40"
+     CDS             complement(26819..27298)
+                     /gene="vipr"
+                     /product="Vipr effector; RAMP, Cas7/Csm3 clan"
+                     /note="159 aa. Scores LOWER than its vap neighbour on the
+                     same profile. No Cas10 anywhere on the element, so
+                     DNA-side Type III outputs are not expected."
+                     /colour="220 40 40"
+                     /translation="MWRKVKLRGISPYLMDSLHGATQRSSYGDTPYHRAVRRMYDKPVPRSVVERCIEALHPPLGAMVVNGLDDNPILAFTPSCPFAIDIRPINFRGPDGSVQIFRPRFDEWTITFILGINLHVISGFRAREILDQAGKEVGIGELSPAQGGIFGRFVVDLWE"
+     gene            complement(27308..27964)
+                     /gene="vap"
+                     /colour="245 145 30"
+     CDS             complement(27308..27964)
+                     /gene="vap"
+                     /product="VIPR-associated protein (Vap); RAMP, Cas7/Csm3
+                     clan"
+                     /note="218 aa. Typed a Csm3/Cas7-family RAMP, not an
+                     accessory: 172 bits, TM 0.552, 90 percent query coverage
+                     to 9asi_F (LlCsm3). Paralogous to vipr; the pair is a
+                     two-subunit RNP backbone rather than effector plus
+                     accessory. Class sub-call for this element is UNRESOLVED."
+                     /colour="245 145 30"
+                     /translation="MALGCPHAGGSPLFIYCYKENSVLKRKVTIAGPMCLMNQFTDANAEDATKGSRTSSATKSKGTPREQAEKCVYKSSDGKKIIFPSINMFACICEAGKFFKSGRNKITTQKTSMLTYCLTVTGENNPMELNIITKEPWTVDSRRIVNPSTRGSMLKHRPLFIDWTLTFFLEIDTEDINEALVREIVDAAGRKIGLGDYRIACKGQFGRFTVTKWETVKA"
+     CDS             complement(28145..28603)
+                     /locus_tag="ACELAKE_028"
+                     /product="dTDP-4-dehydrorhamnose 3,5-epimerase (RmlC;
+                     cupin double-stranded beta-helix)"
+                     /note="CANNOT CLAIM: No activity assay — this is a
+                     sequence/structure assignment, not a demonstrated enzyme.
+                     The rest of the dTDP-L-rhamnose pathway (RmlA/RmlB/RmlD)
+                     is NOT on this contig, so the pathway context is inferred.
+                     phold's own output is internally inconsistent here: the
+                     product string comes from the 'moron/AMG/host takeover'
+                     category but function_with_highest_bitscore_proportion is
+                     'other' at 0.718 with moron at only 0.264, so the enzyme
+                     name is a top-hit label, not a phold consensus. PGAP
+                     --cut_ga still does not pass."
+                     /inference="Pfam:dTDP_sugar_isom E=7e-21;
+                     phold/foldseek:PHROG8784 E=9.797e-12 qcov=0.95;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q7WY56-F1-model_v6
+                     E=4e-17 bits=704 qcov=0.97 [Bacillus subtilis subsp.
+                     subtilis str. 1]; ESMFold mean pLDDT=89.4;
+                     consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MITGVQFKELITHTDQRGFFREVLRNNDNIMVDGFAQLSHSLMY
+                     NGVIKAWHWHRKQTDLWYVPIGVLRVGLYDRRKDSITYGESMDFLMGDNQPVQVLRIP
+                     RGVAHGCKTVHGPAHLIYATSQTHNTDDENRIAYDDPEIDFDWVSGPPIK"
+     misc_feature    complement(28620..28796)
+                     /locus_tag="ACELAKE_029"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=0.081 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: No function. The foldseek TM 0.782 at
+                     E=4.1e-02 is exactly the high-TM/high-E artifact pattern
+                     the structural stream warns about; prob=1.00 and tcov 0.64
+                     keep it as a lead, not a call. phold's PHROG 3684 hit is
+                     relaxed-only (E=6.9e-02) and that PHROG has no function.
+                     At 58 aa this is below the useful power of every method
+                     applied."
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:8qby-assembly1_Q
+                     E=0.081 bits=57 qcov=0.84 [Paracoccus denitrificans
+                     PD1222]; ESMFold mean pLDDT=74.1"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MIRYLLYFKAGKTNYLIDRESGNLVFKTTKFVRVMYYLYDQGSK
+                     LKVINYRQMCDQND"
+     misc_feature    complement(29024..29245)
+                     /locus_tag="ACELAKE_030"
+                     /product="Hypothetical protein — predicted polytopic
+                     membrane protein, ~3 transmembrane helices (holin-like
+                     topology, NOT a holin call)"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=2.8 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: 'HOLIN' IS A HYPOTHESIS, NOT THE CALL — no
+                     holin HMM fires in any of four libraries, there is no
+                     adjacent endolysin anywhere on the element (see CDS_14:
+                     the apparent endolysin is a VOG normalisation artifact),
+                     and there is no dual-start motif. The defensible statement
+                     is 'small, very hydrophobic, multi-TM membrane protein'.
+                     The TM prediction is a hand-rolled Kyte-Doolittle scan
+                     with a threshold of 1.60 sustained over >=17 residues —
+                     TMHMM, DeepTMHMM, Phobius and SignalP are ALL ABSENT from
+                     the cluster, so there is no topology (in/out) assignment,
+                     no signal-peptide-versus-TM discrimination, and"
+                     /inference="foldseek/ESMFold(calibrated,mode3):pdb:7tgh-assembly1_T5
+                     E=2.8 bits=27 qcov=0.75 [Tetrahymena thermophila]; ESMFold
+                     mean pLDDT=66.3; consensus[3_suggestive] streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MNNYFAAVIAVAVMGVCFVAKYIFVYAALAFGLSAFLVAKIKFW
+                     VFVSACVALAYLLLRIALQLILVPARITA"
+     variation       29165..29165
+                     /note="contig1 A / contig2 G"
+                     /compare="between the two Ace Lake contigs"
+                     /colour="70 130 235"
+     variation       29280..29280
+                     /note="contig1 G / contig2 A"
+                     /compare="between the two Ace Lake contigs"
+                     /colour="70 130 235"
+     misc_feature    complement(29632..29775)
+                     /locus_tag="ACELAKE_031"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=3.4 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: At 47 aa this is below the length at which
+                     profile HMMs, BLAST-vs-nr, 3Di search and profile-profile
+                     comparison have useful power, so the NO_HIT carries almost
+                     no information about whether this is even a real gene.
+                     Whether it is one long TM helix or two short ones CANNOT
+                     be settled by a hydropathy scan. This is also the cleanest
+                     demonstration that the pipeline is not manufacturing
+                     signal: the composition-matched shuffle null for this
+                     exact query (n=10) reaches max Prob 57.6 / mean 38.2
+                     against PDB100, and THE REAL QUERY SCORES BELOW ITS OWN
+                     NULL (best Prob 16.2). The foldseek TM 0.73 at E=5.0 "
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q9A5V2-F1-model_v6
+                     E=3.4 bits=41 qcov=0.85 [Caulobacter vibrioides CB15];
+                     ESMFold mean pLDDT=63.5; consensus[4_still_hypothetical]
+                     streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MCTGTKVKLLVAAAFLLTIVDMAPCNLYAISILMIAAFVGLDSG
+                     FWD"
+     CDS             complement(29931..30548)
+                     /locus_tag="ACELAKE_032"
+                     /product="HtrA/DegP/DegS-family (peptidase S1C)
+                     trypsin-like serine protease"
+                     /note="CANNOT CLAIM: Substrate unknown — nothing here
+                     shows it acts on host or phage protein, so the
+                     moron/host-takeover reading is a hypothesis. Domain
+                     content is incomplete: tcov 0.57-0.70 against full-length
+                     DegP/HtrA means the protein carries the protease domain
+                     but lacks, or has a diverged, PDZ module (a full DegP has
+                     two). THIS CDS CARRIES THE FOUR STRONGEST padloc DEFENCE
+                     HITS AND THE ONLY BELOW-DEFAULT-CUT DefenseFinder HITS ON
+                     THE ELEMENT, AND NONE IS A DEFENCE CALL: padloc REJECTED
+                     retron_XI (E=5.2e-13 but hmm coverage 0.28 vs 0.8
+                     required), Lamassu-Fam LmuA effector Protease (E=1.4e-12,
+                     hmm coverage 0.2"
+                     /inference="Pfam:Trypsin_2 E=3e-15;
+                     phold/foldseek:PHROG9683 E=2.561e-11 qcov=0.83;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-P39099-F1-model_v6
+                     E=1.5e-11 bits=378 qcov=0.98 [Escherichia coli K-12];
+                     ESMFold mean pLDDT=90.1; consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch;context"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MRGKLKWLCVMALLLGGCGRTAINPATFSSYIGPVLRLQQGTVG
+                     GGHPQGTGFLLRSSSGKKYLVTAGHVLKAPGKLLLFTYKGEQLDVVLGPVSIYEREDI
+                     AVIPVYNLNKNIKCFEVGEPPAIGQRVVSVGIPGKVGRPVYSEGIAQESLLFSSCTVG
+                     RGMSGGPLLNSRGKVVGVICGKLAGDREGSVNASIHSILPIINCK"
+     CDS             complement(30532..31242)
+                     /locus_tag="ACELAKE_033"
+                     /product="Sulfotransferase, PAPS-dependent
+                     (tyrosylprotein-sulfotransferase / TPST fold)"
+                     /note="CANNOT CLAIM: phold DISAGREES (PHROG 10855
+                     'hydrolase', medium confidence) and is the lone outlier —
+                     discard it; see disagreements. Sulfate donor and acceptor
+                     are undetermined. There is NO SwissProt-curated sequence
+                     hit (diamond/SwissProt 0, jackhmmer-3/SwissProt 0), so the
+                     sequence label rests entirely on environmental-genome and
+                     UniRef50 automatic annotation — the curated support comes
+                     from the structural and profile-profile axes (PDB TPST
+                     structures), not from sequence. The Pfam hit covers only
+                     the C-terminal half of the model (50% coverage) at
+                     posterior accuracy 0.64, the lowest of any GA-passing hit
+                     on"
+                     /inference="Pfam:Sulfotransfer_3 E=3e-13;
+                     phold/foldseek:PHROG10855 E=2.651e-07 qcov=0.83;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-A8XLL3-F1-model_v6
+                     E=4.2e-06 bits=176 qcov=0.98 [Caenorhabditis briggsae];
+                     ESMFold mean pLDDT=87.4; consensus[1_confident]
+                     streams=hmm;blast;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MIIVLGRGHSGTRALSYTLLGSGVSLGPHINETGDSCPAVPMYR
+                     AVVMAGERVKYVGDYQWDFSDIMGDPPKEFVDHIDRYTSDIKKMKSPNGWKLPETILA
+                     APWIIKMFPDAHYIHWVRDPRDSIMGPHGTDRLDQYAVAAPECDGIEQRAISWKYQHD
+                     LCLAAPAPKNSITIRFEDFINYQDDVLGALQDFLGIPMAKVVVNRESIGRWRKAKYNV
+                     HFEFLRPLMKEYNYAWEA"
+     CDS             complement(31239..31736)
+                     /locus_tag="ACELAKE_034"
+                     /product="SAM-dependent O-methyltransferase,
+                     TylF/MycF/NovP (macrocin O-methyltransferase) family"
+                     /note="CANNOT CLAIM: SUBSTRATE IS NOT DETERMINED and the
+                     reference set is actively misleading on this point: it is
+                     dominated by antibiotic-sugar O-methyltransferases
+                     (macrolide, calicheamicin, novobiocin, tetracenomycin) and
+                     that specificity MUST NOT be carried over to a phage
+                     protein. This is a family-level call only — at 41-45%
+                     identity the specific acceptor is not resolvable by
+                     sequence. Coverage is partial on the structural axis (tCov
+                     0.53-0.59 against MycF), so this names a domain. The
+                     DefenseFinder PD-Lambda-5 hit at E=2.8e-02 is noise-grade
+                     and far below the 468-bit primary hit."
+                     /inference="Pfam:TylF E=5e-09; phold/foldseek:PHROG6608
+                     E=3.339e-11 qcov=0.98;
+                     foldseek/ESMFold(calibrated,mode3):pdb:3tos-assembly1_B
+                     E=7.7e-09 bits=247 qcov=0.98 [Micromonospora echinospora];
+                     ESMFold mean pLDDT=81.2; consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MWTADRIVNQFPGSSLIGFDSWKGLPKETEGVWLPSHHVEGCYQ
+                     ADKNVVVDRLKKKEWHEDPRFKLVDGWFKDTLTEELQESIGKVILVNVDVDIHSSTAE
+                     VLEFICPLLQPGTIIFFDDWKLPASEGEWGECLAWTQFVERHPGLNWKVYFVSGHGQH
+                     FMEIL"
+     misc_feature    complement(31830..32126)
+                     /locus_tag="ACELAKE_035"
+                     /product="Hypothetical protein — predicted exported /
+                     lipoprotein-anchored (LPAM_1 lipobox at residues 14-17)"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=4.1 over 2 databases) - fold not assignable;
+                     CANNOT CLAIM: This is a SIGNAL-SEQUENCE topology call from
+                     ONE stream, so tier 3 is the ceiling. The lipobox is
+                     NON-CANONICAL at -2 (Pro15 instead of the usual [ASTVI]),
+                     so SPII (lipoprotein) versus SPI (plain Sec
+                     signal-anchored) is NOT settled; SignalP and LipoP are not
+                     installed on the cluster. NO functional assignment. Three
+                     traps to reject: (1) phold's 'Rz-like spanin' (PHROG 456)
+                     is RELAXED-THRESHOLD ONLY at E=4.9e-02 on a single 126-bit
+                     alignment with NO null behind it, and phold labels it
+                     annotation_confidence 'high' — that field measures
+                     category consensus, NOT statistics; it is nonetheless the
+                     onl"
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q6P6S0-F1-model_v6
+                     E=4.1 bits=35 qcov=0.90 [Rattus norvegicus]; ESMFold mean
+                     pLDDT=69.4; consensus[3_suggestive] streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MRKLLLIVVAAAVLPGCQLFPRWVSVPAYYPIIKKPVLHGKILV
+                     PNEKDEKDVEQERDIWEGNCIILHEYVESLGAAVDAYNLEAEKRNAAVSVLQEK"
+     CDS             complement(32129..32614)
+                     /locus_tag="ACELAKE_036"
+                     /product="Class I (Rossmann-fold) SAM-dependent
+                     methyltransferase"
+                     /note="CANNOT CLAIM: Substrate NOT determined. The
+                     Rossmann MTase fold is promiscuous, and the UbiE/MenG
+                     (demethylmenaquinone methyltransferase) subfamily
+                     assignment offered by the structural stream comes from
+                     LABEL FREQUENCY in the hit set (19/25 AFDB-SwissProt
+                     labels), not from an active-site test — do not quote a
+                     subfamily. DO NOT ANNOTATE THIS AS A MEMBRANE PROTEIN: the
+                     KD scan flags a TM-strength segment at 91-112 (peak 1.95),
+                     but it sits inside the Rossmann fold and is almost
+                     certainly a buried beta-strand/helix; a hydropathy scan
+                     cannot distinguish these. Distinct from CDS_34 — different
+                     Pfam clan members, "
+                     /inference="Pfam:Methyltransf_11 E=1e-09;
+                     phold/foldseek:PHROG32762 E=2.318e-21 qcov=0.99;
+                     foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q05197-F1-model_v6
+                     E=8.5e-10 bits=264 qcov=0.98 [Cereibacter sphaeroides];
+                     ESMFold mean pLDDT=89.6; consensus[1_confident]
+                     streams=hmm;blast;phold;foldseek;hhsearch"
+                     /colour="70 130 235"
+                     /transl_table=11
+                     /translation="MHNSSLHTMGNLAKRHVFSGTLLDVGSYHVETDTVGTYRDVLPP
+                     TVIYTGLDMRAGPNVDIVAEPYRFDIPDGSYDVVISGQCFEHVEYPWMLIAEMARVCV
+                     PGGLVVVIAPYKWRVHKYPLDCWRFLPDGMTALFKWAKLQVLECETLGTDTHGVARKE
+                     G"
+     misc_feature    complement(32604..32792)
+                     /locus_tag="ACELAKE_037"
+                     /product="hypothetical protein"
+                     /note="CANNOT CLAIM: 62 aa is below the practical
+                     detection floor for every method used, so this absence
+                     carries no information. phold's high 3Di confidence is
+                     misleading here — 3Di entropy is only 0.97 bits, i.e. a
+                     low-information near-single-state string that foldseek
+                     cannot discriminate on."
+                     /inference="ESMFold mean pLDDT=56.7"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MNNDTPTMDEVGAPDYARSTLIVKDVFDRAEEKEEQVRVATFHS
+                     SRNASILAKRRNNLIDAQ"
+     misc_feature    complement(32813..33085)
+                     /locus_tag="ACELAKE_038"
+                     /product="hypothetical protein"
+                     /note="CANNOT CLAIM: No function. The genuine-orphan
+                     status is real but 90 aa is still near the detection floor
+                     for 3Di search, and the phold 3Di entropy is only 0.94
+                     bits (low information despite high confidence). The
+                     26-point PDB100/PDB70 disagreement is the signature of a
+                     composition artifact."
+                     /inference="ESMFold mean pLDDT=69.7"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MEIFREFGQFLNDYGGWGVSVVLGYWIYRKDTVNRIALAEMNKE
+                     FLKLSIDTARALKAVAADFREVCQALEKRDNPLKSLSDYEPGSNSD"
+     misc_feature    complement(33097..33330)
+                     /locus_tag="ACELAKE_039"
+                     /product="hypothetical protein"
+                     /note="no significant structural hit (best calibrated
+                     foldseek E=3.8 over 2 databases) - fold not assignable;
+                     ESMFold pLDDT 40.7 - likely disordered or low-complexity;
+                     any structural call here is untrustworthy; CANNOT CLAIM:
+                     No function; pI alone is not a nucleic-acid-binding call.
+                     EXPLICIT TRAP WARNING: the ProstT5/PDB run returns SpCas9
+                     structures (8t7s, 4zt0) and '7eni cas and anti-cas protein
+                     complex' for this CDS at E=0.54-0.66 with tcov 0.025-0.032
+                     — a 77 aa protein matching 3% of Cas9. That is pure noise
+                     and MUST NOT be reported as a second Cas gene on this
+                     element. ESMFold pLDDT 40.7, so the structural negative is
+                     uninformative."
+                     /inference="foldseek/ESMFold(calibrated,mode3):alphafold_swissprot:AF-Q91VY9-F1-model_v6
+                     E=3.8 bits=20 qcov=0.83 [Mus musculus]; ESMFold mean
+                     pLDDT=40.7; consensus[4_still_hypothetical]
+                     streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MMNNFAYEIGHAITKSAGGFKSVRSLEPRPSDENTKRIRLVDGL
+                     QVPVPPKMRRHVQIKRDPLGNALSWWKRKLGIA"
+     misc_feature    complement(33343..33624)
+                     /locus_tag="ACELAKE_040"
+                     /product="hypothetical protein"
+                     /note="CANNOT CLAIM: THE SPANIN LEAD IS NOT THE CALL. NINE
+                     different VOGs hit this one 93 aa protein at E=0.013-1.2 —
+                     the signature of a low-complexity/compositional attractor,
+                     not family membership; with 40 CDS tested the element-wide
+                     chance expectation for a hit at E=0.023 is ~0.9, i.e.
+                     exactly one such hit is what chance predicts. No o-spanin
+                     is adjacent (the nearest lipoprotein, CDS_35, is five
+                     genes away) and spanins normally pair or overlap. The TM
+                     anchor fails the strict hydropathy cut. This is also the
+                     cleanest illustration on the element that mean 3Di
+                     confidence must NOT be read as evidence quality: CDS_4"
+                     /inference="ESMFold mean pLDDT=88.0;
+                     consensus[4_still_hypothetical] streams=context"
+                     /colour="190 190 190"
+                     /transl_table=11
+                     /translation="MMGAFGAIISKVILGLAQWGLEKIQRWVLEQRAAAMESRIKSLE
+                     ARQKSYEDKEEIEEKIDAAKSKVRKEQALRDDIVKKRDALCEWANKKSL"
+ORIGIN      
+        1 aactagatga agaactggac attattcttc cgattaagag taaaccgcgt tatacaatgt
+       61 aaaattactt atccacctta ttatgcgtta agactactac tagacgactc caaactacta
+      121 ctggatggcc caagcgaact agatgacgac tcaagtgaac tagatgacgg ctcaagcgaa
+      181 ctagatgacg gttcaagcga actagatgac ggttcaagtg aactggatga ggggataagg
+      241 ctactactgg atggctcaag cgaactagat gacggttcaa gtgaactgga tgatgacgat
+      301 ataagactgc tgcttgaaga cgggtgacac ggtgaagaac ttccaccaag ccaatacgtc
+      361 acaccgtcta ggtgtatcca aagcttgcca ttattctgcc agatttgtcc ctctagtggg
+      421 gacgtattaa catactccgg tagctgcagc gcttcggtaa ccccattgac gaagaactcc
+      481 ctaccgttac catcaacagg tacatccccg ggcctaacta tgtcatgcac caggttacgt
+      541 tctaccatta ttctacgtct ggccattagc tcgcctcaca aaccttgccg ttgtttccag
+      601 ataatgcccc cacaagttca tacgcttctt tagcgtgatt agtgaaatca acagcagcat
+      661 ttatactaga tagcagccta ctaagaccgc cattaccttt ctgatgcaca tcaaacacat
+      721 ctagcaattc acatccctct acatattctt cacggaggtc cccacttaca agtatagcga
+      781 atgctgttat tcctttggct cgcaatttag ctagaaagtc acatccccca ccgtctggca
+      841 gctgcagatc tataaccaat gcttcttgat taggattcgc tttctccagc gcctcttgcc
+      901 cgtcagccgc tagtaccggt tcatggcctt tcttacggag ctgtagggcg agcatgtccc
+      961 gataactctt atcatcatct actaccagga ccttacccat gagattgcct cctacttaaa
+     1021 atacacagct atcactgcgg ctacgatgcc gctagtcaac gcacttatga gggcacctaa
+     1081 aagtgccgcg tagaccatat aagacctgcc tacctgtgcg tctgtatcta ccatgtgttg
+     1141 tgtaagcttg cccaacgttt gctgcacctg ctcattatta ctggcggtag tctttgatgt
+     1201 tgaattggat ttgccattac cattgtatgg cgtatgggta gctatgtctg ttacacgctg
+     1261 atctaacaat ttaaagttgg tatgcaacga gctacagacc ttggccagat cacgcaaggc
+     1321 tgtcgaatta ggcttacaag ttaattctac cttagtagtg ttttctgcct tagccgcggc
+     1381 ttgcgtattc tcaatgccgc gtactcgccg ctccagttct tcaaaaccag acttaaagta
+     1441 ttgaaagaag ccgccattta atattgaagt gtcagaagca gagttgttgg gcgccatgag
+     1501 ctctccaggg ccactgggcc caaaagcttg tcaaacgagg cgcaatggtc gtcaggctga
+     1561 atggctctcg gtgacgacca cgctaccttt gctgacgccc actacgagaa tcttaatagg
+     1621 tgttgctggt acgttttggt aagcatggac ttccgactca gttatgcctg tcaatagctc
+     1681 ccacaggcac caccgctcag cggcatcagc tacatcgcca gcacccatat ccgcatatat
+     1741 ttcaatccga atattagtag ctaaaccctg taaaataata cctatattaa gagcgttatt
+     1801 gtaagccata tctagctggt ccatctcaat tacaaatgga agagcttcga caaagtctct
+     1861 atctccactg atgtcaccag aactgtcggt acatactcta tacacagcag ggggggtcat
+     1921 ataaccccag gcatattcgc ctaccttctt acctggcatt gatatactcc gtgttgctac
+     1981 tcaacaacct aattagaggt agcgagcaga gcagtggtag cctctagcaa acccttgtcg
+     2041 aaagcaacag cattcgtacg ctctgcttca ccaaacatgg cctgcttcaa aatatcgcgt
+     2101 gcttccttta ccggagtacc aggattcgct ttggcttcat gttctctagc caatttaagc
+     2161 atagccgtag tttcaagtgc ggcacccaag tcttcctcgg tcttaatctc gataccggca
+     2221 gatgcgagct tctctacaaa gcgaggagca taaaccttct gaaggaactc ggtctgagcc
+     2281 tgttcagcat tcattgcgtt tctccattta aggcgtaaac atcgcctctc cccacctaag
+     2341 tagggagagg cttattcagg tctacacaaa atcagtacga ccgattgcag ccagattacc
+     2401 aatggctgag ccgatagtct catatgcgaa gaactcaagc atataagcct tacgatctat
+     2461 gtacatcgta ctgtcttcca aaacaaaaaa cttgcccaac tttgtgggtt cggcaaactg
+     2521 gaactgcgtg ctgtctggca ccaaatcacg tttgatggtg atcagtacgc ggcaacccat
+     2581 gagattgcgt tcagcaaaac cattctgaag aatctcttca gcaaggtcgc caccaatctc
+     2641 atcacggccc cacttgtaaa tgtccttcac cgtcacgttg ttgatgaggc aggtggaggc
+     2701 ttccaagtgc atgggggttc tggggagagt cttgagagac tcggcccagg tttcacgggt
+     2761 gatgccgcca tcgatcgcgc gccactgagc tacgccagtg aggggcagca cggtatcttg
+     2821 agcaacaagc aagctgttga ctgcaagaat cgccttacca tcttcctctg caagcatatc
+     2881 tttaatggag ttatcgctaa tcacttggcg aatatccatg tcccacgtgc ggagttcgtc
+     2941 aacatccttg gtgaatctgg gggtgacgat ccggtcgaac atcacgcggt accgtgggcc
+     3001 caaaatgtac tcattcatgg gcagggtgcc gaaaggaatc gaagccgctg ctgggctgtc
+     3061 gggttccttg tcaacaacac ggacgggctt atcggtatca acctggcggt cgagctcgtc
+     3121 gttgctgata ttcagcgggg gaagaatctt acgccagaaa ccatcctcac gcattttaac
+     3181 gcgagtaaac tcagtaacgg tatcctgggc ctgcttaacc atgtccggag aaccggccaa
+     3241 ctggtcaaga actactgcat tgttcatgcg ggttgtagga tcattcatta tactctcctt
+     3301 gttcagtcat tgtcggacgc cgactccggc gttaccgttt atagttcaac tacgcgctgc
+     3361 tgctgcttgt cggctctgaa ccggtggctg gcaggaagta ggtccagaaa cgaaccacgt
+     3421 ccttattgtg tgcgttggtc aactgaccat cagacacaac accaaccact gtttcggtgt
+     3481 aaaactcacc cggctgtacc ttgcccttat catcgccaat gttattgacg cgcaggggaa
+     3541 gattgggcgg atagttctca cccgaaacaa actctgtact ctcaacctcg taaggtccaa
+     3601 gacctaccag gccactgaga cccttcttgt tgccatagtt gctgatgttt ccgtcatcaa
+     3661 cgcctgcagc atcaaagtcg ccctctgcat tccatgcaaa gacggggatc tgcttaccag
+     3721 gaaggccccg gcgaaacttg ctggtcactg ggtcaatgtg catgaccatg cctgccttga
+     3781 tatactcacc ttcagtcatc tccaacgcct tgtccaaggc atagggagag ggccaaccct
+     3841 taacgggatt tagtctgcga tcaaacatct gtgctggtgt ggacattttt tatcctccaa
+     3901 aagaacgtct tagagtagct ttaactactg ctgaagacca aaaccttcat tccaaatacg
+     3961 atctgaatct ttgatggtac ttccatcact agatgaagct tccttttcag cagccgcacc
+     4021 aacagaggca acttcattga tatgagttac ctgctctgcc atcttagtga gtgcctcgag
+     4081 agccctatta ggctcggtga caaacccttc aaccatggcg ttggtctgat ctgcttcaac
+     4141 ataacccttc ttggcgagct gagttacagc ttcggtagcc ttcgcacgta tggctttctc
+     4201 agctgaagcc ctcttgtcca taattccctt aaccgcctca gtgaggccga tgaccttctg
+     4261 aaggaagtca ggacggacgc tgatattttc agacatctta tatctccttg tcctcagtaa
+     4321 acagaatcgc ggtcacaaag cctagcggcc aagatattcg cgtatcattt gacgtacctg
+     4381 gtacttcaac tcgatggagg ccttcttcac tgctttgcct tccttctcga gctttctgta
+     4441 cccctcaatg cgctctacag actgacgggc cgacttaata gccgcagtct tcacagaagc
+     4501 ttcaacctgc atgcctgact gttcagcggc aaccgcctga gcaagttcct caggtgatac
+     4561 accagcttca gccagagcct ctgaaagcgc ctgcacaacc tcttcctcgc cggcgccacc
+     4621 aagagcgccc atgtctccct cggcacccat accttcttca gcaccaagac cttctgcaag
+     4681 tgcttctggg ggaatacctt caggacccat agccatttcc tcgcccggca taccgccggc
+     4741 catagcttct tcaccaggaa ggccttcacc ttctgcggca gcagctaatg cagatacatc
+     4801 ttcaggagga agctcggcgc cttcaccttc agacgtgccc tctgcttcgc cctctgccac
+     4861 ttcattggcc ggaatctcat cctctgaccc catggcaccc ttcaccagac caacatagta
+     4921 ggaggcaagc aactcggcat ctgcttcagc ttccttctcg atctgcttaa tgaactccgc
+     4981 ggtcttctcg gaagattcgt ataccgcagc ggctgcatca taaccagcct gctccgcctc
+     5041 tttggctgca gcatcttcat cttttgccgg cgcttcaact gctggagtct taacagcagg
+     5101 tacaacgtct gcaggggttg cagccttctt gcccatatcg cccataagca cagcgatatc
+     5161 agccataagc gagttaccca agtctgcggc aaccttctcg gggtcaacat taatggctga
+     5221 ctcgagatcc ttgaagctgg agtatttctc tccaacgtcc tcagcattag caggatgcga
+     5281 cgtagtgcca tcctccttgg tgcctttcgt actggcagtt tcattcgcag gatcttcgcc
+     5341 cgtggcagca gcatcggtca tagctacagc cttattgggc gtttctgcgt ccgtgccaga
+     5401 agcggagtca atatctccac caagtatatc actcttgacg tcagacgtgt tctcagagct
+     5461 acgggaacct tctccagtat cctgggtctg atcatccaca ctttgtacag gatgagtggt
+     5521 cgcatcctca gacgaagcgc gcttctcttt gagatcacca agatactcat caatctcagc
+     5581 gagaaccgca ccataagtct tctgatcggt gcctggcatt tgcaatctcc ttttccatct
+     5641 ggtaaacgat gcgtgggcgc atctatacgt aattttgtaa cactccaagt ccaatactta
+     5701 aatccgagtc cccacgcttc gttaaatcag ccagcaaaga tagcttatat ttggcatact
+     5761 ccttggccag ggcctcggtt gcacactctg ctgttgcttc cttgatacta caaatacgcg
+     5821 aggggcgtgt caattccggt tttgataatt ttcttataga aataattgta actcttttct
+     5881 ggactggagc ctccgacaac gacatacctg gaatcatgct gttaatagcg gcttcaacct
+     5941 ctttaggaag ccctgcaata cttgaccccg gatcgtaggt accatcagaa caaatttcat
+     6001 ctccaagtcc ctcatccgtt agttttgtat agatgccggg caattccttc ttaactgaac
+     6061 cttcgtcaat gctagcagct ttctccccca taactacttt tagaaagtct tctacagaaa
+     6121 gacttacagc tgacttagca agaccagtaa gcatgtagct caatcgatta ccattttctt
+     6181 tttcaagcct tgacaccgct tccttctcct gtgtagtaga agaaacctcg ggactaaagg
+     6241 cgccgcgtaa cttaatcagc tgagagccgt cgccattaaa atcaataccc ttaacggctc
+     6301 catcgatctg cttctctata tcacatagct tacgaagtac tgcacgctta aaccccgcat
+     6361 gcttagatgc ctggcccgaa ggaataatag actttggaag atatagtcct tcggtctcag
+     6421 ccagctctgc tccggttaca atatctgagg aggcaacctt acgcagacca taagcaatac
+     6481 ggtctgcggg acggaatacc caactgatgt caaagaaagt ggggcttgga ttatctacac
+     6541 atacttgcct accgtcagat agaatctgcc cagccatctt cttcatgtgt gtacaataat
+     6601 cttcgcgggt gcgtgcctta ttaccgcata tggaacaaat atcatgcgag accctgcagt
+     6661 tatgtgacgc catccccgct aacgagtatg actcatcatt ctcaacttca atgttatacg
+     6721 taggacagtt ctcaacaaac ctacgctcaa ccgactttat acggtaagcg tagtcgtctt
+     6781 cagtaagaca cgccctaaga gctgtaggca tcttccgttc accacctaac tcatacttac
+     6841 tgcctgccgc cttatcagac caagggatga gcacgtcacc atcaataaca gaaatattga
+     6901 gagtgtattc tttcttgcta cctgacttac ctgacgtagc gcacttctcg tgatcaatac
+     6961 aataaatact cgccccaaca cctatactag ccagaagatc acgcccctga agagctaaat
+     7021 taacgcttgc tataggccag tgaccgccct ccttatcaaa ccacccatcg ccatcaagcc
+     7081 aagatcccaa aaacgctaac ttaacatcct cattagcgtt aaatatctcg gggcatataa
+     7141 ctttaccctt acaacctacc ccaatcatct tcttaataaa ctcagctaaa tgtgtgctaa
+     7201 atagatttac agaacaacct ttagtgctgc tataagctgg ctttattgaa catgtaatat
+     7261 caggccacaa cttatacgta attcttggaa gatctcgcaa taaagaatca tcaagattac
+     7321 atgaaaaatt cacaatacaa gccttgtcct tattatactg aagagagccc ccagcaagat
+     7381 aataccccat tatcttagac aggtctgtat tatctatctt gccgtatcca ggatactcag
+     7441 taacggctct gtacataaac tgatccccaa catcaatatg ttcagcgtga gcccagtcgg
+     7501 aggaagccgc ctcagactcc ctgggactat taaaataact agcagccttc gctgtagtct
+     7561 gcccgagaac gccagcaaag accttagaca tcataaggtg atcggaagta acctccagag
+     7621 gcagcggcaa tccatttatg gagaacttgc acacctctcc tgtgtattga cgcctattta
+     7681 tattggtgac cttctgccac ctaccctcat gagtccatac cttatcgccc tgcttcactt
+     7741 gacttatagg cttatacccg tctatggtta aaacagggta attagggtca gtaacacacg
+     7801 ccattgacac accttgcatc gcttcagggt cttctcttgc taccttctca atctcattac
+     7861 ggcacttaga ttcgtcggct tctacaataa gttccacgcg actcatcatg tcgttatgcg
+     7921 ctgaaaactt tacaaaccct acagccttct cagggtcctt gttctgatga tgcataaaca
+     7981 aatgaccgtt ggtaacaaat gttttgtgat tatctatgtt cgcctgcttg gagaaataat
+     8041 cagcgttgcg gttagcgccc cagctctctc catcaccaag agcaataaga tgtatataag
+     8101 ctttcccctt agacggtctc aacccatcaa gctcaccagt aagcacggcc gcacgcttct
+     8161 gcatccatgc cctgtccacg ccacgcgaat gtatatccat aagcttaaga gatggttcat
+     8221 cgaagtcata agaccctgaa agaattaatt tatccatatt atttacctct aataagatct
+     8281 ttggcaccct tgtagctgct aagtaaagtt aacatagccg acagcgctaa gactgcttta
+     8341 ctttttccac ccatcggcat tgatcctgga agtctgcgtt ttaccctgcc agacagggca
+     8401 gacacagccc tgcgcttaga aagaatatct ttaatagact taactattct agccccgcgg
+     8461 gaaggtggag acggtattac cgccggcagc ctagaactaa ctcccggtat ataaggcttt
+     8521 ggggcctgct gcaacttagg ggtcctaccc tttactatac ccttagccgc gccccttact
+     8581 gaagatgaag gtttattttt aagattaagc aatgtggcat attcatcacc aagcctagcc
+     8641 aactccttac cgtaaccgtg aacactgtca cccatacctt taagcctgct gcgatcccta
+     8701 ctaacagaag tcaaagcttt atcaatattt tcaggcatcg cactcctgcc gcgcagtttc
+     8761 gcagcaccaa gtgtagtgcc gccaagaccc agccccgtgg caagtggaga tttagaaacc
+     8821 caattagcgg catccactcc agtcctagca atgggcacac caaccttaag gccaacccca
+     8881 gcggcatcgc ccgcaagctc catacccgcc tcacttaagg cttttatatt cttaactctc
+     8941 tctggtgttt caggttcaac atacccggga ggtgcatcca atgacttctc ggtgaaatta
+     9001 agtaacttct taccgccata accagtagcc gcaccaacac cgccgccaag aagggcaccc
+     9061 ataagggcct ccctacctat attgcggttc tgtaaccatg cagacaagcc gccacccaag
+     9121 ccgccaagtg ccgccccacc aagaccgcca tacatagctg cggaccctgg agatgtattc
+     9181 atagccttag agagcgatcc ttttgactct ttcattatac tggctaactt gatagctgtt
+     9241 tctttagctt ctgctacctg catatctatc tcctacttaa taccggccaa agactccaac
+     9301 ggattgtctg ttccacctgg tgaaatctta ggtggctgta tggatgtctc agtgtcagca
+     9361 agttgtttaa tctcgaatgg ctccaaggtg tcgcttcctt ccaacatcct acgcagataa
+     9421 cccctaagta tggccggctg catcacaccc ctaggcgcca tctgtgatat ggagttatac
+     9481 gcttctacca catcagatgg atcatacctg gaaattacag ggtcactagt catcatatca
+     9541 ttaatgactg cctcagactg tatggagcgc aacctgctct tatgtacagg gtcttctagg
+     9601 tcagaaagca ttctctttac ggcatcggta cttttatcct gcacagaccc cgccatgatg
+     9661 ccgccggctg ctgtgtttaa cgcggtccgc atatcaaaag gaaggccaat tgcctccttt
+     9721 ttaagctgct ctggatcttt agccttatac ctgtcagcga gctcagtgga gaacacatcg
+     9781 taatcatcct tagctacctt ccacgctgca gtcttctcgt tgacatccgt agatatgcct
+     9841 ataagactct ctacaacctt atagggttct tgcttaatgt cacaaagtgt aggcttagtg
+     9901 ggattgctgc cacgcttctc aaccttctgc atagctccaa tctgacacca ggcggcgtcc
+     9961 ataataagct cgccaacctt accgaagtga ccccgcaccc tggtgtctac ttcttcaaat
+    10021 ggagtatgac caggggctct aaagtattca gccagcttac agaacgctgt cttgcgtccc
+    10081 atctctgcgg ccgcatagtc agtgcggagt gtatcagagc gcctacgtag atcggcacgt
+    10141 gtattaagtg ccttcctggc tagggagtcg ccatcgcgca ggtagtgtgc tgccttctcg
+    10201 aaggaaggcg tgtgatcatt cttcacagac atgagatcca atgaagaaag ctttacctgc
+    10261 tcaattggct ttacttcctt atccgggtat aaaccggata ccacttcctc cgcggaggca
+    10321 atggggaagt cattagcctt atccttagca gacgccttct tgtaatgcgc aagtgcgcgg
+    10381 gatgtattgt atatctcaac catcctgtta acaaagtctg gcccataatt ctggtcttca
+    10441 gccatcttag cgatggcggt attaggatct gtaccgtcat tgaccatatc gatagccttc
+    10501 ttaacagaat taaccagctt acgttcagca gttgatgata ttctggtttc ttcagacata
+    10561 gttgtctcct cattccataa ctggtggtac cacactagct tccacggcca taagtgcggc
+    10621 ggagtactct tcagcagcgc gcgcctctac tactggtaaa ttatcatcat gcctcgccaa
+    10681 agtaaacgat tccgaaatgg ccgataacag atggttatat tggttctgta tgttgccggc
+    10741 gttcttttcc ttgtcgtcct caagctcgag cagtctatgg tagctctgca agatctcctc
+    10801 agcattgaat ctgttaggta cttgggtgaa cactgcaaac aatgagttca tagccatgcg
+    10861 cttacggcct atatcattca gtttgtcact aaaggcctta ctcatgtcct cgccatactc
+    10921 aataactatt ttaaggcctt cacgcccaag catatgcttc cagctaaaca tcttccagaa
+    10981 gccatcctcg aactgcctgg tacctaccat gccaaatgat cctctaaata tcttctcata
+    11041 catccagtcc ctggagtcta agcggtcgcg cacgtcaaag aatatcttct cataagccca
+    11101 gatagcgtct ggcgtagtcc gcatgcgtgt ggctatctcg ggcctgggta tgtcagcaac
+    11161 tatcatacac tcaagcatca tctgcttata atacttatcc agattaggct cataagtctt
+    11221 gtgggcccaa tacaactctg gaaaagtata agccagctcc tcctcgccat caaaggtgtt
+    11281 ggacttctca ttataacttg ttaagtaagg aagcgccatg ttcaccgcta tctggtcgtg
+    11341 gtaaggcttg ggcttaaaag agtctaccgt actgatgtta tcagcaatct ccttagcgaa
+    11401 atcccaccgc caatcaggca tatcatcccg ctgcatgaag ttatccagct tagagtacag
+    11461 caggtcagca ggaatagccc ccctagacat agtgggatcg cctctctgca caacgagagg
+    11521 cccgggagct acgtattcaa gcttaaaatt gctgctaacc atttagatta tcccacatat
+    11581 cagccgtggt aattataggt gcggaacctt gcttcctaat attcttcctc tgaatatact
+    11641 ccattactcc ctcatgctgc ttcaagcgtg ctttgccaag accaagccca gcggtcgcac
+    11701 caagagcccc tccgccaagt gccccggcgc cgccaccagc aagcatagat agaagataat
+    11761 ccttgaatcc tcggttctta ttagaagcta atagataatg caacaaacca ccagctccag
+    11821 cccctgcaac gccaccgacc cctaaaccac caataccgcc aagagttgtt cctacttccg
+    11881 gagccctaag ggggtcgccc ggcttcgtgg tagcaatatc atactgatac ggctcgccac
+    11941 ccttatgtgt agcgaatacc ctaggagatg actcgccaaa cagctctgaa gatatcgcat
+    12001 tattcatctc cttatacacc tcgttgcctg tagacttcag attctccagt atctcagctg
+    12061 ctgttccaga cttctttgtt atggtgagac tgttcatcgt acgctccttc tcgggagtag
+    12121 ctttcttgac gatcttagaa atggaatatc ctacctcaac ggcgaactta ttcatcgtac
+    12181 tctccttagc ctgctggctt ttcaagatta atatcaatag catcagtgcc tggattaggc
+    12241 tcaatagttt tctgcttcat aaacagtgcg aggtctccta cgccggagaa catgttacgg
+    12301 aggctgtcct ccaagtccat catatcctgc ctgccataac ggtctctgaa ctgctcatta
+    12361 tgccagtaaa acatgaacag gattctacca accctatcca tacccttaat aatatctggt
+    12421 atcatgtcgt taaccaggct attaacatcc acagccttaa caagtccgcc aaccacggaa
+    12481 gtatcgaata cttccttctg ccccttctca gccgcggcca gcgcctgctg cacttccggg
+    12541 tcatcaagca gcttataagc atcacggttg ccagcgtctg gcaccatccc aggtacttgt
+    12601 tcaaacctgg tatcctcatt ctgtacgggc acgccgggtg gggttccgtc agctggtgaa
+    12661 gagttagaat ctatatttat ggaagggccg ccaggggcag tacgtataag ctcgctctct
+    12721 ggctgtgcac gtttaacgta ataacgatca gtctttctgc tggcatactt tactaggtcg
+    12781 cgggcgtctg tctctccaag gccccaatca aggacgagat gcttcaaagc tgcattctta
+    12841 cgcagtacct tctgcccctt atcagaatca atgattatct ccggaccact agcgcgtaca
+    12901 tccataacct ctgcgcccag cttcagtata taagactcgg cgtcagcaat agtacctggg
+    12961 ctaaatatct taacagtttt atcataaccc ttacccttac cggtgcccct cctaacaggg
+    13021 ccaagatcaa taacacgaca caaacccttt ggtacaagag agcttccacc aagcacatgg
+    13081 aacttagaaa taccttctct atctgactcg agaataccgc ggctctcgct tagctcgtag
+    13141 tcgctgtagc cacgagcctt ctcttcctcc caagacatat cttcgttagg cgtcgcgcca
+    13201 taatcagggg tgttatctac ctgaacatgc cgcttatcgt ttaaataact gttatcagtc
+    13261 ttcataatgg acaggccgac acatcttaac tctgtcttct gacatacacg ataatcagtg
+    13321 gtgccatcat tactagatgt agacatcaag aacttaaatg gtatagtacc caccccggcc
+    13381 tcatcaaagg ccacatacat attaccagtc ttcatgctgc taagctcgct agccttgtca
+    13441 taccattcca tggagcgctt agacagactg tctagcgcat cttccataga tctggtataa
+    13501 atatcgatgt tccggaacag cccgtattcc ttatcctctg taaccaaaac acacacaccg
+    13561 gctgtacggc ctcggccaat agtcttggga ttgcatataa ccaaacactg tttgaactta
+    13621 ccagtgcagt caagaacctc ataaacccca gtctctgtag ggttcgccag cttacgctcg
+    13681 aactctgcgt tatacacctt agaggtgttt gtacggtggt ccctgataac tatctccccg
+    13741 ctacgtagct tctccttctc agaggtagtc agctgtggct ccggaccgtc agccaaaata
+    13801 gaaggaggat cctcgttggt aaagccttca ataacaacag gctctacagg gagccgaggc
+    13861 tcatcggcaa caccagcaag cttactcaag ccatcaaagc cgttgttaag atggcgccta
+    13921 cccttgggga aagttcccag gctattaata atatccattg gatccttacc agactgtgta
+    13981 tacggatcca gacgcacagc ttccttcact tcaaccacag cagcgccatc tggtaatgca
+    14041 acaccgcagt tgggacactt cttaatatct gaatcgggtg ggacatccaa tacaaagtta
+    14101 caagaaggac aaaccatctt aggttcaaag gcgttagaag tctggctatc acctatcccg
+    14161 tactcctcag cagatttatg catttctgac aagttaggcg tgagatcttt aacatcataa
+    14221 aactgcatca ctgcctcagc aaacttaaca ttctccttca tagtaccaag aagagtctca
+    14281 agcacctcgg ggtgctcttt aacaacatta gacaggtcaa gcttatcctt aacagatgca
+    14341 tgcttgctag agccgttctc aatcatgtca atataaacag gcataaacgg gcgcgcccaa
+    14401 ggctgtatag acttggtagg tataacagag gcccacttgg tgccgccatt actgggagat
+    14461 tcagagaata ccctgaagtc cggaccaata atacccaact cattctctga cttgggctct
+    14521 ggggcaccaa ggatgtacgg ctgacggcta agaagatagt taacccagtt gtcctgcaaa
+    14581 ggcacaaaca gatcctgcga cttcacatac aacagatcag tacctttaag gctgccattc
+    14641 aagaagaaaa ccggggcata cagccactgg tcgcctgtct taaagccaaa gacaccaaca
+    14701 gcatgggtgt cctcgtcatt cttgtcgatc atctggaagc caacaaggta atcagttaaa
+    14761 cccggcgcct tgtcacgtag actggcatgg gccaagtcag agaaagcgcg ttcaaatgta
+    14821 gattctggca tggtaagcct ccaaagcctt aggatacata atcattatgt taatccacga
+    14881 agtgcatatc aaggttttac tgtgtgctgt ttataaaagt taaattcagg cagcaccagt
+    14941 aacccgcgct tctggtcctt ggggtactta cgcttcgtaa cattagtagt gccacgcata
+    15001 tgtatggcaa tatcatcaat ccgataatat tcatacccgt ggccagtgca acatcgttgt
+    15061 ggtaatttct tcaatgaaac atccggtcta ctacccaccc tatgggtgaa cccaatacac
+    15121 acatcccaaa agatctttac cccagtatca ggatgcctgc gcacctgaag aaagctgcca
+    15181 ttccagtacg gaggccccgc aagctcgcta ttaaacagta ataacgatgg gtgtgcgtga
+    15241 gggatagtat agtctggcaa gttatggaat gaaggtgggc ctactatgtc agcgtcggca
+    15301 tcaaacatac ggtccaacca cccatcgcgt atagggatac agtcagaatc cataaataat
+    15361 accttcggtg cctccttagc ctgtgcatac cccgcggcca gcccgcctgc atgacgcgcg
+    15421 cccgggtcag ctatcttact aatgttacag ttgataatgc gagcgtggca cccagtcttc
+    15481 tttaagtata gtggtacgaa agccctggcc gctgccttag agccctcact gctgttagga
+    15541 atattctcca caagtattat accgagctta tgttcattct tatacgtcaa cagtgcactt
+    15601 aaagtaacat ccaaccatgg catagaatgc tggtatacta tcaccgcaat tgcatcatat
+    15661 gaactagatt tcatcttttc cctatcgtac gtgtttgtaa acagtaaaat acttcttaaa
+    15721 ctccctctgc gactgattac gtaaataaac aaattcctgc ctatacgcta caaaaggaaa
+    15781 actaagctgg tcgcggcggc tactcgtgcg tacttcttcc caccatgcct ctcctaactt
+    15841 ctttactgcg tcaaggttat ggtttctgaa cagcacctcg ctacgtatca atccgttatc
+    15901 ggctgggtac cgagacttcg tataacgctt tatctgagca tcaataatac tgggtgtatc
+    15961 ttttcccata gctttacaga ccctagcttc agtatagaca caattgcgct gccaatgctg
+    16021 ccaagccatg aagcgctgcc catcatactt ctcaaacaat ggtataacgc tgcccataat
+    16081 acgtaccttg ccgtcaaccc aaagactgcg ttcataccct tcaacatact catgtgtcat
+    16141 tatcttaatg cgcctagcca tccgtacagg gtcgtgtgac ggcgttatat gccttacgtc
+    16201 ccacggataa cgcttatcct taaatggtaa cggcgtgtcg gtaaagcaaa tgtaatcaag
+    16261 accggcatct ataacctttg gcaccttaag gtcgtcctta cccccaataa tggctgtata
+    16321 cactgcattc attttattgg cctcacatat tttttacgac tattcttacc cttagggctg
+    16381 gtattaagcc tatcgtcgcc cttacgaaac ttcttatgcc tagcctgatt aaagtataat
+    16441 tcatattgac cagccggtaa ggtagtacat cttacaccgg acttacgtac tacatacggc
+    16501 aagcttacct ggtcgcgagt agtacggtcg cggacttcct cccaccacat atccatagcc
+    16561 gtctcaacca acggatcccc atgacgtctg aatattaccg taccacgcat gagaccggcc
+    16621 ttcctggaca taccctcaga caagtacgca gaagtctgct tacgcatctc atcagcatta
+    16681 atacgccctt gatgtataca tgcgtcagct tcatcaaaca gacacgtacg ccaaggatgc
+    16741 ttaaaaaaag ccaggttgtc agtagcaagt gcccgctcca ctaactcggt tacatcaagg
+    16801 gttggactta cgccgccatc tatccatata cttatgtcgt actctggtaa cagtttatgt
+    16861 ggaaatagct taggatactt ggccgcaagt ataggaacct caggcctatt aaactgacgt
+    16921 acctctacat cgactgcctt aatagaagga tcatcaacaa aggcaatata atcgacccct
+    16981 gcagtgcgca ctataggggc ccggagttta ttcttcccgc ctgttatggc agtatacatt
+    17041 gcaatcttgt tcatatcacc tcccgaagtc agcaccacga gccaattgag ggatataaga
+    17101 agtgccacta agttcagact tagccccgcg atgcaccgat ttcaatagat tctttttaag
+    17161 ctggaaccca gccaactgaa ccatccagtc agggtcctta cccataacat caaccgcacg
+    17221 ctgcatctcc ggaacaaact gaggctcatc attatgcacc ataagctgct tcacgccaaa
+    17281 cttcttcata cgagtcatta cacgaggggt aatcctggtg cctattgaat aatgtagcac
+    17341 aggctgctca agatacttac cccgggccct ggagggggta acagcactag agccgggcct
+    17401 gggagcatag ctggaagcca tatcatcata ttcaacaata tcatccggca atgacccggc
+    17461 catgctgttg gagttagtaa ccctcacatg gttaataagg gccctagaga tgagctcaac
+    17521 gttacgccga tgcactggca ccccgctgtc ctgcagcgta cggtagaagc gctccatgaa
+    17581 gtaacgacgc ccctcgccta tccccttgtg cttaacaatc tccgcggggt taggtattcc
+    17641 atcagatagg gcgtctccag cctcaacgtg ctcacctgac tttacagaca gattacgctc
+    17701 aggacttaca tagtgagact gatcgccaat aaagacaaac cacccacctt gcggggcttc
+    17761 ctctatttta gctatagtgc cgtccatatc agccacagta gctttaccag caaatgtctt
+    17821 ggggatgtta gccagacgat taacaacatc aaaccctgcc tgagcctctg ccgtagctcc
+    17881 tttgccgcca ccaccagcaa cgccagcaat atgcttactg ctaattgcag cttgtgctag
+    17941 cggttcagag atagactgcg ccgcggcaat accaatgttg tcgccaatag gtacgaatcc
+    18001 gcccttctcc ctgtaacccg ccgctagctg gggtatcccc ccgccaggag aaacagatga
+    18061 tatgggtgaa tgtaccaata tctcgtcgtt gttcttggaa atctgccgta ttaccttagg
+    18121 cgtcaatacc gttccagctt tgtatactcc gtagtcatca gccaatacag acccttcatt
+    18181 atccggatca ttagcctgca ccggcaatcc tgtcccttcc tgcggcttgg tgtcactaat
+    18241 agctagcctg tgggctgcat tagcaagctg tttgccaaag taacctgcct taggggttgc
+    18301 acccttcaag ttggtgtacc cagcgcgtac gccgtaactg gcggcccata actcggccgg
+    18361 gtccagtccg tctgaatagc tgttcatgat tggtacagca actggttcat tcttattgtc
+    18421 cagaactaac agtggagatc cacgcatctg atttaaatgc gacttattgc cgcgcgcccc
+    18481 actcgcagca tatactgcga gattattacc ctcttccagc ccttccttaa gcacagctgt
+    18541 ctgcatctta ctaacaaacg gcgctatagc ctccacaacc ctagtatctt tctccttctg
+    18601 gtctatggag ttgtcattga caatcgtatc gatatgtcgc tgtagggcag ggataatacg
+    18661 cttcttgatg ttggactgct tgagatcaga caaggagatg cttgacccct cccagtgtga
+    18721 taccttccgc cccaattgca taaggctctg ggcaacatcc ttatactgtt cagggtgatc
+    18781 ctcagccagc tgcttaaata acgccttgat accgttctta tccagtgtcc tagagtaatc
+    18841 acgcatatct tctgggagcg catcattgat aatcaactgg ccgatggttg ttctcatatt
+    18901 accgcctgta ctgtgagaga gccggctgcg tatacttctg tggcatctct tcgggtttag
+    18961 gcatgctcaa cggcccaggg ccgccaagtg cctgcgctag tggggacaaa gggagtactg
+    19021 gttgcattgg cttgttagcc ggtgcggatg cctgtattgg ggctgctggc tcctgtgccg
+    19081 ctatcggagt ttgtacccct aatgttggct gcagcggtgc agcctcttta atgcgcgcca
+    19141 taactgcctc tgggtttaac ccagtacggt agcagtagtc tttcacacca gactcaaact
+    19201 ctgcagcatt cttacgcatg tagggtgtga aatccaagct cttaccacca accttgggat
+    19261 tctttttctc tttgttaggt cccaaagtgc catcatacat ggcggccttc atcgccttgg
+    19321 taagcttagt accttttgac tcatccttct tatccttctt gtccttcttg tctttctcgt
+    19381 catcagtctc gctgtctgtc agctctttct tgattatggg tgccagtacg cagccgccca
+    19441 atcctctccc tgttaagggt ccttgacctg ccgggccagt tctatcgcct cgtggcatca
+    19501 tacacctcct tatctttgtt ataattaaaa atgccatcat acatggcagc cttcatcgct
+    19561 ctagtaatct tattttttgg cttggctgcc ttcttcttag tcttacggtc tggcagcccc
+    19621 ttggggctct gccccgaggt gtactcttta gcttcactct tactaagccc tggagccttt
+    19681 attcctccac gctccacgcc cttcatgaat cgaaactgag ctttactacg agctggcaca
+    19741 atattctcct acgtgataga agcttcccta acaatcttaa ccttccgctt agagataggc
+    19801 aactcactaa gtatctgctc aaactttggg tcattagctg atatcgccat aacattgtta
+    19861 tcgttctgct gtatggcaat gaagatcggg ttatcatgct catccgatac aaggatagta
+    19921 tctacactaa taagctgtat cgggggatca gtgagtacat tattcttcaa tgtcacatgc
+    19981 attacagctg cttcctcccc ctcagagtac gaatagcttc agccaacata tcagctttac
+    20041 ttataggttg ctctacttca gcatacttct gcgcatcctg tggagtttca tctacaggtg
+    20101 agcccatctc tccagcagga acaggtggcg ccactgcctc tgttacctcg gtagacggag
+    20161 gcataatatc tgacccgggc aacgccccgg cgccaactaa cataccaaga attttggaca
+    20221 aaccctgctc aatagaagta agacgttctt ctacagcaac cttgccgctt gccttaggct
+    20281 tctcgccgcc gccagccgcc gcctcaccgc cgctgccacc catctcttca cggacaacct
+    20341 ggcgtacagc ttcaagcgtg gcgggatcaa gtggggaagt agcgccctcc atacccggac
+    20401 cgcctgcagg cataccaccc atcatggctg ggtccatagg cgctccgccc atcatagcag
+    20461 gatccattgg gggcatcccg cccatcatag caggatccat aggtgctccg cccataggtg
+    20521 cgccacccat aggtgcgcca cccataggtg cgccacccat tgctggatcg gccggcatgg
+    20581 gaggaggggc agcgccgcct ggcattggta caaacgcctc tttatcacca gccttcttgc
+    20641 taaaggattc catccccacc ttagcggcct taataagaat atcgtgaata ttgctcataa
+    20701 ctcctcctta tgctttccgt tgtgaacgtc cgcgtaccca atactgggtg gtgcgaataa
+    20761 gattaaagtt ctccagcgtg gccatcttgt cctgcatacg cttgtggtct gcaaacacca
+    20821 gcctggccgc gtctactggg tgtactttgt tatcttcagc catagtactc tcctaaaata
+    20881 aaattaaact accagtcaag tactacgtat catacgcagt ccgcgcggca tatacaatca
+    20941 ttcgttctct tttatcacta ccggatctcc aagtccaatg tctccacgct tataggcctt
+    21001 aatagcatca gccttagtag caaaggtagt tgtacggcgc ttggacttct tagaactagc
+    21061 ctgataaagc cccaacaaat actcctgctt gggggtgtaa tgtacgtcaa acgtctgtgc
+    21121 agataagaga ttacggctag gtaacatctt acgcttagct tcatctacgg catcctcaga
+    21181 gactggaaga tggtaggaca tggtattact caatattatt ccatcaaccg acataaaggt
+    21241 ctcaaactta ggaacggtaa gatcgtatcc tgtctccacc gactccgtat gatttgccga
+    21301 ttctactaaa tcccaagtaa cgtccttgtt gtcaactatt ttacgccaag actcaaacct
+    21361 gcccggcacc aaagccaaac acttaattgc agtataacga gtaatatacc ccgtagacag
+    21421 agagcggcaa acagccgtat acgccgcctt gtaagtacct tcatcttcaa accttttact
+    21481 accatcagcc aacaatatct ctttaagcac atcgccggct tctttcggga gtggaataat
+    21541 atcgttatgc atagttaccg tagaattatc aacaatctta accttgctaa aattatcaac
+    21601 attatatctg catttcatat attctagaag gcagctatat tttatatcaa ctgcggacag
+    21661 ttgcatacaa tatccactcc tgccatgatt attcacaaat ggggtaatct tggccttaat
+    21721 gcttaatgaa gcgcacaata actgcgcctc ctgtgccgtc cgaatagatg ttgtagtaaa
+    21781 attagcctgc acctgggaac acttcttagc ttttgcctta accacagtaa tagtaccacc
+    21841 agtatccata agccctgcaa gcaggccata tctaaaactc tcattacctg ataagaaaaa
+    21901 tggtggaaga tgtttattct tatccaaatg ccctatcaaa ggctccaata aacgtccaag
+    21961 agccgcactg ctgtacgtaa ctctaaacac atagccacaa cgatttttgt cctctttacc
+    22021 ttgagctgta agagatggct caggtaccac accgtcaata atcgcctcta tacacttatg
+    22081 aagatgctca aagatatcat tatcaagacc agctatatta acctgccggt cgccatatga
+    22141 tgttttactt acccaaccac caccacacat agcgcctatc aaatacccaa actgatcatc
+    22201 taaatatatt ccatcataaa gcttatgtgc cctatgtcca acggctgcgc aatcatctgg
+    22261 caccttataa ctattacagt cgctaatagg tggtatcact gaaactttac gcgggactaa
+    22321 tacacagctc ctaaccgcct ccccaggagt aaacctcttt aactcaagct ccccttttga
+    22381 aattccatat actgcacggg gatcatcatc ggtgattatc tgtctcccag atcgaagatt
+    22441 aacaaacacc aacttacgat cataatgctt cgaccaccca cttaccggct gccaacttac
+    22501 ttgccctagc ttttcattgt acgcgagtac tctaataccc tcttgcacag gatgaaaatc
+    22561 aatcctgcca ttctttccct ctttagttac atactcctct aaatgaggaa agtcttccaa
+    22621 gttaacaaca caacacatgc cagcatcatc tacagacata ccaagatctt tactatacat
+    22681 atctctgtcc tttaaccaat caactcccat agttgattca atcaaaggaa ttacactgcg
+    22741 tgaaaagtta attacaagag aattaatttg ttgatcgccg tcaaagtccc ccccaaagcc
+    22801 tccaatagtt atagggctca cctgtaatgt attaccctta accaacttag ggaatgcagc
+    22861 catcataccg tatcggtgca gcgttggcgc ccgattgatc attatggggc ggtcctccat
+    22921 ctcctcaatc aactctaacc tggctttagg gtcttggtcc tcaaccatag tggcggcgtc
+    22981 cgtagacttc atgccacgcc ttaccaaccg tcggattaca aacggacggt acagcttcca
+    23041 tgcctgttcc tccggaagac ccacctgatc catgtccaat gacgggttag gggtgattac
+    23101 accgcgagcg gcgaagtccg tagcagagcc aagtacacgc ctttggtaga ggccacgctt
+    23161 ggggcttccc ttaccaaaca catgcttcaa cataccctgc acgccttgct cttgtagctt
+    23221 tggatgcact gggtcgccaa gacctgcaac cgccttaaat gacttatata ggtttaatcg
+    23281 ctcatcccct acaccactct ctccgagctc gcccctcaac cctgtaagcg cctcgttgtt
+    23341 atataggaga tcctggtata ggtagttggc gtctgacact atctgtgtct tatccttgat
+    23401 cttggagatt ggacggtagt tagccggcag tacagggacc ttactaacaa cccagtcccg
+    23461 ggggtgcata ccgtattctt tagctgtctt aaggtagcct aacttcttga tggcgttgtc
+    23521 gcgcctactg cccttggcta tacgcatctc cgcagttaca gctgccgtct ctcggtcaat
+    23581 attaatacga gacagggcct cccgcactgc gctgccacct gtcttcccgt gtaacggctt
+    23641 ccgtccggca atgacagcct caagatcttt tttcgtgagg cccagaaggc gacggatagg
+    23701 ttcttccata accgggctgg ggagaggctc agctaatgat atatgattcc agttagttcc
+    23761 accaatccca ccagtaatcg cacggtcaaa caggcctccc ttaataggct tcaggtcttt
+    23821 agcggttaca gtttcaggtc gggttatctc tcccttactt accttatcta cgtccttatc
+    23881 agtcatggcc ataatgtgca atgcactgcc tttcttgttc acattaatgc cggctgcacg
+    23941 tagttgtgct ataaacttct tgtaaaccaa gggtacacta ggacttggag gtgcaaaccc
+    24001 ctgcctgaat gtacgccaat aatcctcatt acgctgcccg cgcactaact tggtgtcacg
+    24061 taacactttc caagcattgt gaccgatcaa ggcgttaaca ccaagattag ttatcatctt
+    24121 ggcgccctct ccgccaccac tggaggggac accctcagaa gtgtaaccag ccgtctcacg
+    24181 cgcactccac ttgccctcgg ccgtatgatg cagcttcatg aagaacttct caccagtcat
+    24241 gaccttagac atctcacggt caacctctgg gtcatagata gcctctgtgt cctcaagccc
+    24301 gtgcttcttg agctctgcag ccacgtagtc aaccatagac ccctccagga atgcagggac
+    24361 tttatacggt ttaccagtct tacgggctat cttggctagc tgcatctcca atacctgagc
+    24421 tggattcatg cgtgtaggaa gggtgagggg attctgtatc acctcataag gccggccagc
+    24481 tttgtcccta ggcatcttat catctggtat tattttggct acaacccctt tgccgccaaa
+    24541 cctatcagag attttatcgg cgagctgcat aggtgcatac gcccttacag ccacctggat
+    24601 gccgtcctta cccttaacca cgtcagtaac ttcaccctcc atatcgtgtt cccaggttac
+    24661 agatcgatcc tgtgacttag gcttagatgt tctaattcct tgcgaccatt gaccctcacc
+    24721 cttctcctgg ccctcaccaa tagccagaat aagaggatcg tccctgctga tcctagtgcc
+    24781 gggtttaatt actccatcgt cgtcgaattg cttaagctgc gtcctgttat actttgatgg
+    24841 gaataaactt acaaatttgt gcagaccatg ctgcactttc ttgcctaact ccaggctggg
+    24901 agtatacagg tgttcactat taagcttctt agctgctgac tcactgataa catacgcatc
+    24961 gtcagtagtg agacccttat atggcaagaa cgccacccta aggttggtac cagacgccgc
+    25021 taccccctta gcgtcagtaa agttactacg tgcgagcaaa ccccccttac ttaccacatc
+    25081 gccagggcgt accacgggag tgttattcag ggtggtcttc cgattcatag gcatggattg
+    25141 atacatctca tactcagaag tactgccgtc atggttactt accttaatct ttccactgcg
+    25201 tgtcgatact acaacgccag gtgaatcagc tttaatggca cccatctgtg tgcccagctc
+    25261 ttcatcaaag cttacatcct tagtagctgt ttcagcctgt accaacggag cctctggctc
+    25321 cttaagtggc agcgcctggt taaacatctt gcctgccaca aacgccctgt taccctgcgt
+    25381 agcgctgacc ataggtacca tattgatgct ggtattgaac atgtcagtag ggtggggcag
+    25441 ctcgtaatca acctcgctct tatcagcata acccatcttg ccatgtacca tggcccgcac
+    25501 cttgttaccg ggcttagaca tctctccggg gaacgctagc gtactctgcg ctgactgagg
+    25561 ggccgataca cgctccacct tgccggtctt tacatttctg aaatcagtat agacctggcc
+    25621 gtctgaacct ttatacgtat tggctgcaag acgggtgtct acacctaatc ttgaggactc
+    25681 cggaccgcgg taaggatcaa tgtaaccaaa ctggcttgga tgtaccccgc gcgcctcatc
+    25741 tgggatagcc tgctcagaag gaatgccgcc ctcgcccagc cgtaataccc tgaggttctg
+    25801 gtccatcagt tccaacggat taatctcttc aattggcgcg cccatcccac tgcgcataag
+    25861 cacagactcc atctgtggag ttaatgcccc acttggaaca gcagccagct tacccttaaa
+    25921 cgtagacttc cataggatgt tacggccgat gccgcctgca tccttatcaa tgcgttcctt
+    25981 gaagaagtct tcagggccgt ggaaggtttg attggctaaa gaatcacggt cgtctggaac
+    26041 agcttcgcca ttacgaatac ccaacagctt ctttgtagca gctaggataa cgtcagggtt
+    26101 tacacgatca tagggcacgc gtgtcctccg cctgccagag aaatagaata cagtcaaagg
+    26161 tatgatacat aacaaacgag cgccgcgcaa tagctgatag ctaaaaagaa gaatagtacc
+    26221 gcggccccga aggaccgcgg cacctaaaca cattgccttg cattgcctct cggtgctttt
+    26281 cgttgccggg catgtcccag cagcgcccat caatgataac cttaactata ctcctggata
+    26341 aaaataaacc ttgcattgcc tctcaatgct tctcgccgcc aggcgtgtca aagcagcgca
+    26401 cattaatggt aatcttaact atactcctgg ataaaaataa accttgcatt gcctctcagt
+    26461 gctaatctaa gcctatcgtc gcaactcgac tgtaatctta actatactcc tggataaaaa
+    26521 taaaccttgc attacctctc aatgctgggc cgatcgccgc ctggcctgtc acagcagtta
+    26581 atcttaactg tactcctgga taaaaataaa ccttgcattg cccgtcattg caccgccttg
+    26641 cctctcaagt caattccttt caaagatgat cttaactata ctcctggata aaaataaacc
+    26701 ttgcattgcc tctcaatgcc tcaccagtca aagcctgtcc ggtcagagca tttcacggct
+    26761 gagcagcacc aatacaatac ctgataaata tgggggcccg aaggccccct atgttttact
+    26821 attcccacaa gtccactacg aacctgccga atattcctcc ttgggctgga gacagttctc
+    26881 caatcccaac ttctttgccg gcctggtcca gaatctccct ggctctaaac ccactgataa
+    26941 cgtgtagatt tatcccaagt atgaacgtta tcgtccattc gtcgaaccta ggcctgaaga
+    27001 tctgtacgct accatcaggg cccctaaagt taatgggcct tatatctatg gcaaaggggc
+    27061 acgaaggtgt aaatgctaaa atgggattat catctaaccc gttaactacc atagcgccta
+    27121 gcggcggatg caacgcttca atacaccgtt caacaacact acggggcact ggcttatcgt
+    27181 acatcctacg tacagctcta tggtatggag tatccccgta tgatgaacgc tgcgtagctc
+    27241 catgcaacga gtccattaga tacggactta tccctcttaa cttaactttc ctccacatat
+    27301 ggctccctta cgctttaacg gtttcccact tggtaacggt gaaccgtcca aactgaccct
+    27361 tacaagcaat gcggtaatcg ccaaggccta tcttacggcc ggcagcgtca acgatctctc
+    27421 gtaccaaagc ttcgttgata tcctctgtat caatctccag aaagaacgtg agcgtccagt
+    27481 ctatgaatag aggccgatgc ttcaacatgc tgccccgggt agacggattg acaattcgcc
+    27541 ggctatctac cgtccacggt tccttggtaa tgatattcag ttccatggga ttgttctcgc
+    27601 cagtaacggt aaggcaatag gtgagcatac tcgtcttctg tgtggtgatc ttattgcgac
+    27661 cactcttgaa gaacttgccg gcttcacaga tacaggcaaa catgttgatt gacggaaaga
+    27721 tgatcttctt cccgtcagaa gatttataga cacacttctc cgcctgttcg cggggagttc
+    27781 ccttactctt tgtggcgctt gacgtcctgc tgcctttggt tgcatcttcg gcattggcgt
+    27841 cagtaaattg gttcataaga cacatcggac ctgcaattgt gaccttcctc tttaacacgc
+    27901 tgttctcctt gtaacaataa ataaaaagag ggctgccccc agcgtgaggg cagcccaacg
+    27961 ccatgcgttg cttctcatct ctacgccgag ctacacaacg acgagcacag cactgatgtt
+    28021 tctatttctg tcttccataa attaagcaca agaaaatctc ttcgcctccc ataacccaga
+    28081 agacggcaga tatataacat accaatgtaa tatccattca taactccaat tacgaactac
+    28141 ttcattactt tattggcggc ccagataccc agtcaaagtc aatctcagga tcgtcataag
+    28201 ctatacgatt ctcgtcgtcc gtgttgtgag tttgcgaagt ggcgtaaatc agatgcgcag
+    28261 gcccatgcac tgtcttacac ccatgagcta caccccgagg tatacgcaag acctgcacag
+    28321 gttggttatc gcccatgaga aaatccattg actccccata ggtgatagag tctttacgcc
+    28381 gatcatataa acctacccgt aacaccccga tgggcacgta ccaaagatcg gtctgcttac
+    28441 gatgccagtg ccaagccttg atcacgccat tgtacatgag cgaatggctg agctgggcaa
+    28501 agccatcgac cataatgttg tcattattac gcaggacttc cctaaagaat ccacgctgat
+    28561 ccgtatgagt aatcagttcc ttgaattgaa ctcctgtaat catgtgtttc tcctaaagtc
+    28621 taatcattct gatcgcacat ctgtctgtaa ttaataacct taagtttcga tccttggtca
+    28681 tagagataat acatgaccct gacgaactta gtggttttaa acactaagtt cccgctttct
+    28741 ctatcgatta ggtaattagt cttacccgct ttgaaataca gcaagtaccg tatcataatc
+    28801 ccctccaata gataaataaa atagaaatac ggtgagtaaa atatacccgg gtgactctac
+    28861 gccacccggg cagggaaaac taccttaatt gctgaggata ccatccgcaa cagccatgca
+    28921 gctatcctgc ataaggcagc cactgctatg tataatatac ccatgtatat atcccttcca
+    28981 ggagacacgc accaggcggt agagccctgg tgcgtgcgtt tatttatgct gtgatcctcg
+    29041 ctgggacaag aatcaattgt agcgcaatcc ttagcagcaa atacgccaac gccacgcagg
+    29101 cgctgacgaa tacccagaac ttaatctttg ctaccaagaa cgcagacaga ccgaatgcta
+    29161 gcgcggcata tacaaatata tacttcgcga cgaaacacac acccattact gctaccgcta
+    29221 ttactgctgc aaaatagtta ttcattaccg ctccttaccc ccagaattga atacacacca
+    29281 ggcgggggat atccggtgtg gttatgacca taacacaggt ctgcgtcatt tcttaccctc
+    29341 aagacgggcc tagcttccgc taggagacct tatggttctt tatacaccac ataaggttgg
+    29401 tgttaaggag ggaggccggc cctacaagag ccgacctccg tgttacaccc acgttttgta
+    29461 atacttatga tatgtcagta ctatccccca tcagacacag cgctgtggtc atcaacagca
+    29521 ctccgcccga cggatggatc gctacacaca tgcagcctac aatgatggcc gcagctatat
+    29581 tagttatagt attcattaat ctcttttcta gagtgtgaat aaagtcgcgt attaatccca
+    29641 aaaccccgaa tctagaccaa caaacgctgc aatcattaaa attgaaatag catacaaatt
+    29701 acacggggcc atatccacta ttgttaacaa gaaagctgct gctactaata attttacttt
+    29761 tgttccagta cacatcttaa tctccttaat aaaataaccc caccgggcgc tttggataca
+    29821 cctggagggg gttttgccca tgaaagggcc ggaagtcatt agttaaaata gctaattgct
+    29881 atcaatatat attaacacat aaacggctat tttttagcta ttaggccgtg ttatttacaa
+    29941 tttataatag gtaatattga gtgtattgaa gcgttcacag agccttccct atcgccagcc
+    30001 agcttgccac atatcacccc aaccacttta ccacgactat ttaacaatgg gccaccggac
+    30061 ataccacgcc ccacagtaca tgaagaaaac aacaaactct cttgggcgat gccctctgag
+    30121 tatacgggcc tcccaacctt acctggtatt ccaactgaaa ctacacgctg ccctatagct
+    30181 ggcggttcac caacctcaaa acactttata ttcttattta aattatatac tggtattacc
+    30241 gctatgtcct cgcgttcata tatactcact gggccgagga ctacatccag ctgctcacct
+    30301 ttataagtaa acaataataa cttaccgggc gcctttaata cgtgtcctgc tgtcaccaaa
+    30361 tacttcttgc cgctactact gcgtagtaga aacccggtac cctgtgggtg cccgccacct
+    30421 acagttccct gctgcaatct aagcactgga ccaatataag aactaaacgt tgcagggttt
+    30481 atagcggttc tcccacagcc cccaagcaac aacgccatta cacacagcca cttaagcttc
+    30541 ccacgcatag ttatactcct tcatcaatgg tcgtaggaac tcaaagtgca cattgtactt
+    30601 tgctttcctc caccgtccta tagattctct gttaactaca accttagcca tcggtatacc
+    30661 taagaaatcc tggagagcgc ccaacacgtc gtcctgatag ttaataaaat cctcaaaccg
+    30721 tatggtaatc gagttctttg gtgcaggtgc cgctaagcac aagtcatgct gatacttcca
+    30781 gctaatagcc ctttgttcta taccatcaca ctcaggggct gcaacagcat actggtctaa
+    30841 cctatctgtg ccgtgtgggc ccattatgga gtccctgggg tccctaaccc aatgtatgta
+    30901 gtgcgcgtca gggaacatct taatgatcca aggagcggcc aggatagtct cagggagctt
+    30961 ccagccattg ggactcttca tcttctttat atcgctagta tacctatcaa tgtgatcaac
+    31021 gaactccttc ggtggatcac ccattatgtc gctgaagtcc cattggtagt caccaacata
+    31081 cttcacacgt tcacccgcca taaccaccgc gcggtacata ggcacggccg ggcatgagtc
+    31141 gcctgtctcg ttgatgtggg ggcccagact aaccccgctc cctagaaggg tgtacgacag
+    31201 cgcacgcgta cctgaatgtc cgcgcccaag tacaataatc atagtatctc catgaaatgc
+    31261 tgtccgtggc cagagacaaa atacaccttc cagtttaaac ctgggtgcct ttcgacaaac
+    31321 tgcgtccatg caaggcactc cccccattca ccctcactgg ctggtaactt ccaatcatca
+    31381 aagaagatga tagtaccggg ctgcagcaaa ggacaaataa actccaacac ctctgccgta
+    31441 gagctatgga tatctacatc aacattaacc aagataactt taccgatgga ctcttgtaac
+    31501 tcttcagtaa gagtgtcctt aaaccagcca tcaaccagtt taaaccttgg atcttcatgc
+    31561 cactccttct tcttaagcct atcaactacc acattcttgt ctgcttggta acaaccttcc
+    31621 acatgatgcg atggtagcca cactccctct gtctccttgg gcaggccctt ccacgagtca
+    31681 aagcctatca atgatgagcc cgggaactga ttaacgatgc ggtcggcagt ccacatgtat
+    31741 gtgttaccaa tgtagacccc aaactctagg catactccac cttcagggaa ccgcttatgt
+    31801 gcatcaaaga aagatttaat aaatattatc tatttctcct gtaatacaga taccgcggca
+    31861 ttacgtttct cggcttcaag gttgtaagca tcaacagcag cccccaaaga ctctacatac
+    31921 tcatgtagaa taatacaatt accttcccaa atatcccgct cctgctctac atctttctcg
+    31981 tccttctcat tggggacaag gattttgcca tgtagcacag gtttcttaat gatgggataa
+    32041 tacgctggta cacttaccca tcttgggaac agctggcacc cgggtaacac agcggctgct
+    32101 acgactatca gcagtagctt tctcatggtc atccctcctt acgggcaaca ccgtgtgtgt
+    32161 cggtacctaa tgtctcgcat tcaaggacct gtaacttcgc ccacttaaat agggccgtca
+    32221 tgccgtcagg caggaatctc caacaatcta gtgggtactt atgcaccctc cacttataag
+    32281 gagctatgac aaccaccaat ccgcctggta cacatacccg ggccatctct gctataagca
+    32341 tccatgggta ctccacgtgc tcaaagcatt gaccgcttat aaccacatca tagctcccat
+    32401 caggtatgtc gaagcggtac ggctcagcta caatatcgac attagggccg gcacgcatgt
+    32461 ccaacccagt atagatgacc gtaggaggca gtacgtcgcg ataggtgccg acggtatcag
+    32521 tctccacatg ataactacca acgtcaagca gtgtgccact aaagacgtgt ctcttggcaa
+    32581 ggttacccat tgtatgtagt gaactattgt gcatcgatta aattattcct gcgtttggct
+    32641 aggatagatg cattacggga gctgtgaaag gtagcaacac gaacctgctc ctctttctcc
+    32701 tctgctctat caaatacatc tttgacgata agggttgacc gcgcataatc tggcgcgcct
+    32761 acctcatcca tggtgggtgt gtcgttgttc attagcttgc tcctccagca tactaatcgc
+    32821 tattgcttcc aggttcataa tctgacagtg acttaagagg gttgtccctc ttctccaatg
+    32881 cctgacaaac ctccctaaag tccgcagcca ctgccttaag agccctggca gtgtcaatac
+    32941 taagcttcaa aaactcttta ttcatctcag ccaaagcaat acgattgact gtatccttac
+    33001 ggtatatcca gtatcctaac acaacagaca cgccccagcc accataatca ttaagaaact
+    33061 gtccaaattc tctaaaaatt tccataacaa actcccctag gctatgccta gcttgcgctt
+    33121 ccaccagctc agggcgttcc ctagtgggtc acgcttaatc tgaacatgtc tacgcatctt
+    33181 aggcggtaca ggtacctgca gtccgtctac aagccttata cgcttagtgt tctcatcgct
+    33241 agggcggggc tcgagggacc taactgattt gaatcccccc gcagacttgg taatagcatg
+    33301 gccaatctca tatgcaaagt tgttcatcat tattcacctt tcctagagtg acttcttatt
+    33361 agcccattca cacagtgcgt cgcgcttctt aacaatgtca tcacgtaacg cttgttcctt
+    33421 acgtaccttg gacttagcgg cgtctatctt ctcctcaatc tcttctttat cctcatagct
+    33481 cttctgccta gcttcaagag atttgatccg ggattccatg gccgcggcgc gctgttcgag
+    33541 cacccagcgc tgtatctttt cgaggcccca ctgggctaac ccgagaataa ccttactgat
+    33601 aatagcgccg aatgcaccca tcataacccc tccttatagc tttccaggtt gaacagattg
+    33661 aataggctgc acgggctgta ctggctgcac tggttgcact ggctgcgccg gctgcgctgg
+    33721 ttgcaagggt tgcatgggct taataggctg caccggttga acaggctgcg taggaagagc
+    33781 cccaccccca ctaacaggag gtacaatagc
+//

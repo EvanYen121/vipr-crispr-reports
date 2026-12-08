@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Ace Lake element</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html">Contents</a>
+  <a href="acelake.html" aria-current="page">Ace Lake</a>
+  <a href="grammar.html">The grammar</a>
+  <a href="search.html">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html">All 175</a>
+  <a href="ladder.html">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <div class="fm">
+      <span>note</span><span>vrRNA in CRISPR space</span><span>2026-07 to 2026-11</span>
+      <span>computational</span><span>one element</span>
+    </div>
+    <h1 style="margin-top:10px">The Ace Lake element</h1>
+    <p class="prov">One viral contig from an Antarctic lake, carrying a <i>vipr</i> effector beside
+    a CRISPR-shaped array. Everything else in this set was calibrated on it, so what it is and is
+    not matters more than anything measured against it.</p>
+  </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">The short version.</b>
+    <p>It is a real array: six repeats and five spacers over 460 bp, with the repeat conserved at
+    0.9946 and four of five copies exact, confirmed at the read level rather than inferred from the
+    assembly. Every spacer carries a period-5 ladder and none of the repeats does. But the ladder
+    is anchored on <code>G[AC]</code>, not on <code>GG</code>, so the element the thread is named
+    for does not carry a <code>YnnGG</code> ladder at all.</p>
+  </section>
+
+  <nav aria-label="Contents">
+    <ul class="toc">
+      <li><a href="#what">01 One element, two assemblies</a></li>
+      <li><a href="#array">02 The array</a></li>
+      <li><a href="#reads">03 Confirmed at the read level</a></li>
+      <li><a href="#ladder">04 No YnnGG ladder</a></li>
+      <li><a href="#grammar">05 What the grammar is</a></li>
+      <li><a href="#expand">06 The expansion idea, untested</a></li>
+      <li><a href="#src">Files</a></li>
+    </ul>
+  </nav>
+
+  <section class="sec" id="what" aria-labelledby="h1">
+    <h2 id="h1"><span class="n">01</span> One element, two assemblies</h2>
+    <div class="body">
+      <p>The element sits on <code>Ga0374944_614632</code>, an IMG/VR viral contig from Ace Lake,
+      Antarctica, sample 3300035698. It was assembled a second time from a different sample,
+      3300031227, as <code>Ga0307928_10007721</code>. The two agree at <b>99.92% over the 3,765 bp
+      they share</b>, differing at three single bases, and all three fall outside both coding
+      sequences, so the protein is identical in the two assemblies.</p>
+      <p>That second assembly is the most useful object in the project, because it is a positive
+      control nobody had to construct. Anything claimed about the element can be asked of its
+      duplicate, and the caller-free search on the <a href="search.html">search page</a> rediscovered
+      it without being told it existed.</p>
+      <p>The cassette is a <i>vipr</i> effector of subfamily <code>c014</code> at 225.5 bits, with
+      the array <b>601 bp away and one gene between</b>. Gene labels on it are provisional in a
+      specific way worth knowing: <i>vap</i>, the VIPR-associated protein, is defined in the
+      published work by visual inspection, with no profile, no E-value and no length or domain
+      criterion, so a <i>vap</i> label on this or any cassette is an annotator's reading rather
+      than a measurement. Yoon et al.'s Fig. S23 is their own treatment of predicted DNA-binding
+      and nuclease-associated <i>vap</i> proteins, and is the right thing to read beside these
+      labels.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="array" aria-labelledby="h2">
+    <h2 id="h2"><span class="n">02</span> The array, and the three lengths it has been given</h2>
+    <div class="body">
+      <p>The array runs <code>complement(26,256..26,715)</code>, which is <b>460 bp</b>: six
+      repeats and five spacers, alternating and bookended by repeats. The repeat consensus is 49 bp
+      with R6 truncated to a 17 bp terminal remnant, and the spacers run 39, 37, 34, 44 and 44 bp.
+      Repeat copies carry one to three substitutions each except R4, which is exact. All of that is
+      one table,
+      <a href="data/acelake_array_units.tsv" target="_blank" rel="noopener">acelake_array_units.tsv</a>,
+      and it ships here.</p>
+      <p>Three extents are in circulation for this locus and they are one array under three
+      repeat-boundary conventions. The deposited GenBank <code>repeat_region</code> is
+      <code>complement(26,321..26,707)</code>, 387 bp, which is what minced calls at default
+      settings as five repeats of 37 bp. The same array read on a 45 bp repeat gives 395 bp. Both
+      stop after R5, before spacer 5 and the R6 remnant. The 45-mer is <code>TGAGAGGC</code> plus
+      the 37-mer core, so mixing the two conventions duplicates eight bases. The viewers and tables
+      in this set are drawn against the 387 bp call because that is the one minced produces without
+      being tuned, and the plus-strand coordinates they carry, <code>2,978..3,364</code>, are the
+      same span read on the other strand of a 29,684 bp contig.</p>
+      <p>The repeat does not fold. ViennaRNA gives an MFE of <b>&minus;2.0 kcal/mol</b> against a
+      composition-shuffle null of <b>&minus;6.05 &plusmn; 2.26</b>, so it is less structured than
+      random sequence of its own composition, on both strands, with a longest helix of 4 bp. There
+      is no Cas6-processable stem here, which matters because it removes the obvious route by which
+      a mature guide would be cut out.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="reads" aria-labelledby="h3">
+    <h2 id="h3"><span class="n">03</span> Spacer 5 is real, confirmed in the raw reads</h2>
+    <div class="body">
+      <p>An assembler can squash a longer tandem run into fewer copies, which would have made
+      spacer 5 and the R6 remnant assembly output rather than biology. Counting 31-mer probes
+      directly in the raw reads of <code>SRR8526178</code>, the Ace Lake sample the contig came
+      from, settles it. Three repeat-interior probes count <b>19, 14 and 14</b>; five single-copy
+      controls, the <i>vipr</i> and <i>vap</i> coding sequences and three flanks, count
+      <b>8, 6, 10, 5 and 4</b>; the spacer probes count 8, 4 and 6. Expected exact copies from the
+      assembly are 3, 4 and 4, so the observed counts sit at or below expectation where a collapse
+      would have shown a repeat-to-single ratio in the tens.</p>
+      <p>Spacer 5 counts at single-copy depth, the same as <i>vipr</i> and the flanks. It is real,
+      and so is the 460 bp extent. The locus sits at roughly 5 to 8&times; coverage in that library,
+      so these counts are Poisson-noisy and the test separates "about as expected" from "far more
+      than expected" and nothing finer. <span class="cite">reads on the cluster</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="ladder" aria-labelledby="h4">
+    <h2 id="h4"><span class="n">04</span> Ace Lake's own array carries no YnnGG ladder</h2>
+    <div class="body">
+      <p>Asked directly whether the flagship array even contains a YnnGG pentamer repeat in its
+      spacers, the answer is no. Measured on the effector strand under minced's own
+      5&nbsp;&times;&nbsp;37 bp repeat convention, the <code>G[AC]</code> anchor runs
+      <b>9/8/8/9</b> across the four spacers and <b>10 over 57 sites</b> on the whole 387 bp array,
+      while the <code>GG</code> anchor that YnnGG requires runs <b>2/2/1/1</b> and <b>2 over 26
+      sites</b>. The 13 YnnGG pentamers spread across 387 bp are scattered background supporting a
+      longest chain of 2. Every figure here was recomputed from the deposited sequence and
+      reproduces the record exactly.</p>
+      <div class="scroll" tabindex="0" aria-label="Ace Lake anchor table"><table id="t-ace"></table></div>
+      <p class="note" id="n-ace"></p>
+      <div class="statrow">
+        <div class="stat"><span class="big ok" id="s-n"></span><span class="k">in-register units inside the per-spacer ladders</span></div>
+        <div class="stat"><span class="big ok" id="s-c"></span><span class="k">of the YnnGG pentamers are CnnGG</span></div>
+        <div class="stat"><span class="big no" id="s-t"></span><span class="k">are TnnGG</span></div>
+      </div>
+      <p>So the element the whole thread is named for fails the hallmark the thread was named for,
+      and scoring it against YnnGG was scoring it against the wrong template. That is not a surprise
+      against the published work: Yoon et al. record in their Methods that for loci lacking
+      recognizable YNNGG repeats, candidate vrRNAs were identified from Evo 2 scoring patterns,
+      revealing alternative repeats comprising NNNGG, YNNNG and NNNNG. Their Fig. S19 shows the
+      per-type conservation logos across VIPR types I and III to VII, which is the published version
+      of the same point. A detector hardcoded to <code>GG</code> is reading one register of
+      several.</p>
+      <p>One caveat belongs with every picture in this set. <code>CC</code> on one strand is
+      <code>GG</code> on the other, so a viewer framed on <code>GG</code> draws a
+      <code>CC</code>-anchored ladder correctly from the complement but cannot draw a
+      <code>G[AC]</code> ladder at all. Ace Lake and its sister each read 2 in a <code>GG</code>
+      frame against a true run of 10, a five-fold under-read, which makes the two newer arrays on
+      the <a href="search.html">search page</a> look stronger than Ace Lake when they are not.
+      Read the ladder number, never the drawing.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="grammar" aria-labelledby="h5">
+    <h2 id="h5"><span class="n">05</span> What the grammar is, and which part of it is circular</h2>
+    <div class="body">
+      <p>Every one of the five spacers carries a period-5 G ladder. Measured per spacer against its
+      own composition, with the best base and phase and a Bonferroni factor of 20, the five run
+      <b>p = 0.052, 0.013, 0.068, 0.078 and 0.014</b>; under the permutation statistic used for the
+      array-first search they sit at the floor, <b>1.0e-4 on anchor <code>G[AC]</code></b>, with all
+      five repeats null at run 3 on a different anchor. That asymmetry, guides positive and repeats
+      negative on the same molecule, is the whole claim, and it needs no cross-sample null because
+      the comparison is within one piece of DNA.</p>
+      <p>The unit is <code>NNN-G-M</code>, where M is A or C. Measured on the real spacers the three
+      specifier positions carry <b>1.99, 1.99 and 1.99 bits</b> of two, which is as free as they
+      can be, beside an invariant anchor.</p>
+      <p>Positions 4 and 5 are a different matter. The composition row that reads 34 of 34 at
+      position 4 being G and 34 of 34 amino at position 5 is <b>true but circular</b>: the anchor
+      sweep selects on exactly those two positions, so the row restates the selection. It is in the
+      record and in the table above because dropping it silently would be worse, but it is not
+      evidence of anything. The non-circular statements in the same measurement are the
+      <code>G[AC]</code> run of 10 against a <code>GG</code> run of 2, and the 13 CnnGG against
+      zero TnnGG.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="expand" aria-labelledby="h6">
+    <h2 id="h6"><span class="n">06</span> An untested idea about how the guides are acquired</h2>
+    <div class="body">
+      <p>If vrRNA acquisition works by repeat expansion, units added to units as in a
+      trinucleotide-repeat disease, then past some length an array would fission into separate
+      vrRNAs. Nothing here tests that. It is recorded because two things already in the record bear
+      on it, and because it is Evan's idea rather than a result.</p>
+      <p>There is one documented duplication inside the array. Spacers 4 and 5 are <b>33 of 44
+      identical at zero offset</b>, p &asymp; 5e-12, and their repeat-plus-spacer units are
+      <b>both exactly 93 bp</b> against 88, 86 and 83 bp for units 1 to 3. That is a tandem
+      duplication rather than two independent acquisitions, it is why the array is four guides and
+      not five, and it is the only evidence in the project pointing at expansion rather than
+      acquisition. Separately, the unit length is recoverable with no array caller at all: a regular
+      repeat-plus-spacer unit of length U displaces a period-5 register by U mod 5, so a scaffolded
+      ladder appears as short runs separated by a constant non-zero phase shift. Both Ace Lake
+      assemblies give the identical vector <b>3, 1, 3, 3, 3</b> and recover the 93 bp unit from
+      sequence alone.</p>
+      <p>What would test it is a unit-count and unit-length distribution across the 24 independent
+      elements from the caller-free route. Expansion predicts a long right tail and a preference for
+      unit counts that are multiples of a shorter founding array; drift predicts neither. The same
+      phase-shift statistic supplies both numbers with no caller involved, so this is a re-analysis
+      of data already on the cluster rather than a new scan. One trap governs the counting: a repeat
+      signature appearing in five metagenome samples is one element assembled five times, since
+      skani inside each multi-contig signature collapses all six tested to a single element at 99.69
+      to 100% identity. Build any expansion series from the contig union-find, which gives 24
+      independent elements, and never from signature counts.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="sec" id="src" aria-labelledby="h7">
+    <h2 id="h7">Files</h2>
+    <ul class="srcs">
+      <li><code><a href="data/acelake_array_units.tsv" target="_blank" rel="noopener">data/acelake_array_units.tsv</a></code>
+      &mdash; <em>the eleven units with coordinates, lengths, mismatches against consensus, the
+      crRNA 5&prime; tag and the per-spacer ladder result. This is the file that settles the
+      array's extent.</em></li>
+      <li><code><a href="data/AceLake_array_annotated_33810bp.gb" target="_blank" rel="noopener">data/AceLake_array_annotated_33810bp.gb</a></code>
+      &mdash; <em>the annotated record, 33,810 bp, openable in Geneious.</em></li>
+      <li><code><a href="data/believed.json" target="_blank" rel="noopener">data/believed.json</a></code>
+      &mdash; <em>the pentamer tracks the viewers draw, including both Ace Lake assemblies.</em></li>
+      <li><code><a href="data/ynngg.json" target="_blank" rel="noopener">data/ynngg.json</a></code>
+      &mdash; <em>the anchor table and composition row on this page.</em></li>
+    </ul>
+    <h2 style="margin-top:14px">Where this came from</h2>
+    <ul class="srcs">
+      <li><b>2026-09-19</b> &mdash; the array detail build: the 460 bp extent, the sixth repeat and
+      the read-level copy-number test.</li>
+      <li><b>2026-11-09</b> &mdash; the anchor measurement, recomputed from the deposited sequence.</li>
+      <li><b>On the cluster</b> &mdash; <code>biotite:/groups/doudna/evany/acelake_annot/</code> for
+      the 40-CDS annotation and the ESMFold models, <code>acelake_kmer/</code> for the raw reads and
+      the probe counts.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script type="module">
+const R = await (await fetch('data/ynngg.json')).json();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+document.getElementById('t-ace').innerHTML =
+  '<thead><tr>' + R.acelake.head.map(h => `<th scope="col">${esc(h)}</th>`).join('') +
+  '</tr></thead><tbody>' +
+  R.acelake.rows.map(r => `<tr${r.hi ? ' class="hi"' : ''}>` +
+    [r.s, r.l, r.a, r.g, r.y].map(c => `<td>${esc(c)}</td>`).join('') + '</tr>').join('') +
+  '</tbody>';
+document.getElementById('n-ace').textContent = R.acelake.note;
+
+const C = R.composition;
+document.getElementById('s-n').textContent = C.n;
+document.getElementById('s-c').textContent = C.ynngg_c + ' / ' + (C.ynngg_c + C.ynngg_t);
+document.getElementById('s-t').textContent = C.ynngg_t;
+
+document.querySelectorAll('.toc a').forEach(a => a.addEventListener('click', e => {
+  const el = document.querySelector(a.getAttribute('href'));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  history.replaceState(null, '', a.getAttribute('href'));
+}));
+</script>
+</body>
+</html>

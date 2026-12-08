@@ -1,0 +1,120 @@
+/* Layout: one working column. Summary table first, then each array as stacked, column-aligned repeat rows. */
+:root{
+  --bg:#f3f5f7; --ink:#18232d; --muted:#566571; --rule:#d3dbe1; --band:#e0ebf5;
+  --ladder:#0a6f8f; --lone:#93a8b5; --short:#c8430c; --long:#66727d; --chip:#fbe6da;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+/* Bridge for assets/nav.css, which is shared verbatim with the satellite report set.
+   It names its colours --paper/--line2/--teal/--faint; this palette names them
+   --bg/--rule/--ladder/--lone. Do not edit nav.css to suit this page. */
+:root{--paper:#f3f5f7;--line2:#d3dbe1;--teal:#0a6f8f;--faint:#93a8b5}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.page{max-width:1120px;margin:0 auto;padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:26px}
+.page>*{min-width:0}
+h1{font:600 clamp(28px,4.4vw,38px)/1.1 var(--display);margin:0 0 6px;text-wrap:balance}
+h2{font:600 21px/1.2 var(--display);margin:0 0 10px}
+h3{font:600 19px/1.2 var(--display);margin:0}
+p{margin:0}
+.lede{color:var(--muted);max-width:66ch}
+code{font:13.5px var(--mono);white-space:nowrap}
+.finds{margin:0;padding-left:20px;display:grid;gap:7px;max-width:74ch}
+.key{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:12px 28px;align-items:center}
+.key ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 22px;color:var(--muted);font-size:14px}
+.key b{color:var(--ink);font-weight:600}
+.swatch{display:inline-block;width:26px;vertical-align:middle;margin-right:6px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ladder);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:right;color:var(--muted);padding:5px 10px;border-bottom:1px solid var(--rule);white-space:nowrap;font-size:13px}
+td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+td a{color:var(--ladder);font-weight:600;text-decoration:none}
+td a:hover{text-decoration:underline}
+.hit{background:var(--chip);color:var(--short);font-weight:600;padding:1px 7px;border-radius:3px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--rule);
+  padding-block:8px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.seg{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.seg div{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+button{font:600 13px var(--mono);color:var(--muted);background:transparent;border:0;padding:5px 11px;cursor:pointer}
+button+button{border-left:1px solid var(--rule)}
+button[aria-pressed="true"]{background:var(--ladder);color:var(--bg)}
+.rec{display:grid;gap:6px;scroll-margin-top:62px}
+.rec header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}
+.meta{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.note{font-size:13.5px;color:var(--muted)}
+svg{display:block}
+.nt{font:13px var(--mono);fill:var(--muted);text-anchor:middle}
+.nt.g{fill:var(--ink);font-weight:600}
+.nt.ctx{opacity:.42;font-weight:400}
+.lab{font:600 11.5px var(--mono);fill:var(--muted);text-anchor:end}
+.tick{font:10px var(--mono);fill:var(--muted);text-anchor:middle;opacity:.8}
+.band{fill:var(--band)}
+.guide{stroke:var(--lone);stroke-width:.6;opacity:.55}
+.u{stroke-width:2.2;stroke-linecap:round}
+.u.lad{stroke:var(--ladder)} .u.lone{stroke:var(--lone)}
+.d.lad{fill:var(--ladder)} .d.lone{fill:var(--lone)}
+.d.open{fill:var(--bg);stroke:var(--lone);stroke-width:1.2}
+.s4{stroke:var(--short);stroke-width:1.8}
+.s6{stroke:var(--long);stroke-width:1.5;stroke-dasharray:3 2}
+.t4{font:600 10px var(--mono);fill:var(--short);text-anchor:middle}
+.t6{font:600 10px var(--mono);fill:var(--long);text-anchor:middle}
+@media (max-width:560px){.key{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- added for the local multi-page viewer ---- */
+.verdict{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--rule);border-radius:6px;
+  background:color-mix(in srgb,var(--band) 45%,transparent)}
+.verdict b{font:600 15px var(--sans)}
+.big{font:600 clamp(26px,3.6vw,34px)/1 var(--display);font-variant-numeric:tabular-nums}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px}
+.stat{display:grid;gap:2px}
+.stat .k{font-size:12.5px;color:var(--muted)}
+.ok{color:var(--ladder);font-weight:600}
+.no{color:var(--muted)}
+tr.ace td{opacity:.72}
+.pill{font:600 11px var(--mono);padding:2px 7px;border-radius:99px;
+  border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.pill.new{color:var(--short);border-color:var(--short)}
+
+/* ---- added for the YnnGG findings page (notebook format) ---- */
+.fm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;
+  font:600 11.5px var(--mono);color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.fm span:not(:last-child):after{content:"\00b7";margin-left:10px;opacity:.55}
+.prov{font-style:italic;color:var(--muted);max-width:70ch;font-size:14px;line-height:1.55}
+.sec{display:grid;gap:12px;scroll-margin-top:16px}
+.sec>h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0}
+.sec>h2 .n{font:600 12px var(--mono);color:var(--muted)}
+.body{max-width:74ch;display:grid;gap:11px}
+.body>*,.sec>*{min-width:0}
+.body p{line-height:1.62}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;padding:0;margin:0;list-style:none}
+.toc a{font:600 12.5px var(--mono);color:var(--muted);text-decoration:none;
+  border:1px solid var(--rule);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.toc a:hover{color:var(--ink);border-color:var(--ladder)}
+.srcs{margin:0;padding-left:20px;display:grid;gap:6px;max-width:80ch;
+  font-size:13.5px;color:var(--muted)}
+.srcs code{white-space:normal;word-break:break-word}
+.srcs em{font-style:italic;opacity:.85}
+.rule{border:0;border-top:1px solid var(--rule);margin:6px 0 0}
+td.hiC,th.hiC{background:color-mix(in srgb,var(--band) 55%,transparent)}
+tr.hi td{font-weight:600}
+
+/* A number whose evidence lives on the cluster, not in data/. Used inline in prose
+   so a reader can see at a glance which figures they can check from here. */
+.cite{font:600 11px var(--mono);color:var(--muted);background:var(--band);
+  border-radius:4px;padding:1px 6px;white-space:nowrap;letter-spacing:.02em}
+.body>p{margin:0 0 11px;max-width:78ch}
+.body>p:last-child{margin-bottom:0}
+.finds a{color:var(--ladder)}
+
+/* assets/nav.css is shared verbatim with the satellite report set, where the content
+   column is 1520px. This site's column is .page at 1120px, so the bar is re-sized to
+   match it and nothing else about the component is touched. Both values live here,
+   next to .page, so they cannot drift apart. */
+.sitenav-in{max-width:1120px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The ten clean-repeat arrays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html">Contents</a>
+  <a href="acelake.html">Ace Lake</a>
+  <a href="grammar.html">The grammar</a>
+  <a href="search.html">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html">All 175</a>
+  <a href="ladder.html" aria-current="page">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <h1>Pentamer Ladder Viewer</h1>
+    <p class="lede">The ten clean-repeat arrays, read on the effector strand. Each row starts at a
+    repeat, so copies of the same repeat line up in columns. A unit in frame with its neighbours
+    stays on one track.</p>
+  </header>
+
+  <section aria-labelledby="f">
+    <h2 id="f">Truncated units</h2>
+    <ul class="finds">
+      <li><b>Only E05 has the full shape.</b> <code>TAAGG CTGG CATGG</code> is YNNGG YNGG YNNGG, and
+      it appears 4 times in #10 and 4 times in each of #06 to #08.</li>
+      <li><b>It is one site, not many.</b> #10 and #06 to #08 are the same repeat, and #10's repeat
+      call runs 4 nt further. So the shape sits inside the repeat in #10 and across the repeat and
+      spacer junction in #06 to #08.</li>
+      <li><b>Chance is low but not zero.</b> In 20,000 dinucleotide shuffles of the 22 nt repeat the
+      shape appeared 0.17% of the time, about 1% across 7 elements. The matching 6 nt shape appeared
+      0.08% of the time.</li>
+      <li><b>Other 4 nt steps are too few to read.</b> With repeat copies collapsed and E05 counted
+      once, there are 6 steps of 4 nt and 2 of 6 nt. #02 and #03 run ladders of 22 and 10 units with
+      none.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="k">
+    <h2 id="k">How to read it</h2>
+    <div class="key">
+      <div class="scroll" id="sample" tabindex="0" aria-label="Example from the first repeat of #10"></div>
+      <ul>
+        <li><b>Line</b> is one pentamer.</li>
+        <li><b>Dot</b> is the first G of the GG.</li>
+        <li><b>Hollow dot</b> is a GG that does not fit the frame.</li>
+        <li><b>Dark line</b> is in a ladder, with a neighbour exactly 5 nt away. <b>Pale line</b> stands alone.</li>
+        <li><b>Each track</b> is one 5 nt register. A 4 nt step drops one track.</li>
+        <li><b>Orange link</b> is a 4 nt step, GGYNGG with no third G. <b>Grey link</b> is the 6 nt equivalent.</li>
+        <li><b>Blue band</b> is the repeat. Faded letters are outside the row.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="s">
+    <h2 id="s">All ten arrays</h2>
+    <div class="scroll" tabindex="0" aria-label="Summary table"><table id="sum"></table></div>
+  </section>
+
+  <div class="bar" role="group" aria-label="View options">
+    <div class="seg"><span>Frame</span><div>
+      <button id="fr-a" aria-pressed="true">GGYNN</button><button id="fr-b" aria-pressed="false">YNNGG</button></div></div>
+    <div class="seg"><span>Show</span><div>
+      <button id="vw-a" aria-pressed="true">Repeats</button><button id="vw-b" aria-pressed="false">Whole array</button></div></div>
+  </div>
+
+  <div id="recs" style="display:grid;gap:30px"></div>
+</main>
+
+<script type="module">
+import { track, wireToggles } from './assets/track.js';
+
+const R = await (await fetch('data/ladder.json')).json();
+const DATA = R.data, NOTES = R.notes;
+
+function summary() {
+  const head = ['#', 'Element', 'Scaffold', 'Repeats', 'GGYNN units', 'Longest ladder', '4 nt steps', '6 nt steps', 'Full shape'];
+  document.getElementById('sum').innerHTML =
+    '<thead><tr>' + head.map(h => `<th scope="col">${h}</th>`).join('') + '</tr></thead><tbody>' +
+    DATA.map(r => `<tr><td><a href="#r${r.order}" data-go="r${r.order}">#${r.order}</a></td>` +
+      `<td>${r.element}</td><td>${r.scaffold}</td>` +
+      `<td>${r.n_rep} × ${r.rep_len} nt</td><td>${r.ggynn}</td><td>${r.run_ggynn}</td>` +
+      `<td>${r.steps['4']}</td><td>${r.steps['6']}</td>` +
+      `<td>${r.triads ? `<span class="hit">${r.triads}</span>` : '0'}</td></tr>`).join('') + '</tbody>';
+}
+
+function records() {
+  document.getElementById('recs').innerHTML = DATA.map(r => `<section class="rec" id="r${r.order}">
+    <header><h3>#${r.order} ${r.element}</h3><span class="meta">${r.contig} · Evo 2 ${r.rank} · ${r.scaffold} · array ${r.array[0]}..${r.array[1]}</span></header>
+    ${NOTES[r.order] ? `<p class="note">${NOTES[r.order]}</p>` : ''}
+    <div class="scroll" tabindex="0" aria-label="Pentamer tracks for #${r.order}">${track(r, r.lines)}</div></section>`).join('');
+}
+
+function render() {
+  const ten = DATA.find(r => r.order === '10');
+  document.getElementById('sample').innerHTML = track(null, [ten.lines[0]], 22);
+  records();
+}
+
+wireToggles(render);
+document.getElementById('sum').addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault();
+  document.getElementById(a.dataset.go).scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+summary(); render();
+</script>
+</body></html>

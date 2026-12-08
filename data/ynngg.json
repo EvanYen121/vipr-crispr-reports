@@ -1,0 +1,428 @@
+{
+  "motif": {
+    "head": [
+      "pattern",
+      "in repeats",
+      "in spacers"
+    ],
+    "rows": [
+      {
+        "p": "CnnGG",
+        "r": "2.40",
+        "s": "2.12",
+        "hi": true
+      },
+      {
+        "p": "TnnGG",
+        "r": "0.57",
+        "s": "0.84"
+      },
+      {
+        "p": "AnnGG",
+        "r": "0.51",
+        "s": "0.94"
+      },
+      {
+        "p": "GnnGG",
+        "r": "0.65",
+        "s": "0.50"
+      },
+      {
+        "p": "YnnGG (C+T pooled)",
+        "r": "1.54",
+        "s": "1.55"
+      },
+      {
+        "p": "NnnGG (“ends in GG”)",
+        "r": "0.95",
+        "s": "0.98"
+      },
+      {
+        "p": "YnnGN / YnnNG (one G dropped)",
+        "r": "1.11 / 1.16",
+        "s": "1.17 / 1.11"
+      }
+    ],
+    "note": "Fold over a 1st-order Markov null fitted per segment class per array, repeat sequences deduplicated within each array. Flank from the same contigs reads 0.98×, so this is not composition."
+  },
+  "specificity": {
+    "head": [
+      "corpus",
+      "arrays",
+      "CnnGG in repeats",
+      "in spacers",
+      "spacer gaps ≡ 0 mod 5"
+    ],
+    "rows": [
+      {
+        "c": "CRISPRCasdb — real CRISPR",
+        "n": "37,012",
+        "r": "1.00",
+        "s": "0.94",
+        "g": "19.6%"
+      },
+      {
+        "c": "IMG/VR",
+        "n": "26,779",
+        "r": "0.95",
+        "s": "0.96",
+        "g": "10.8%"
+      },
+      {
+        "c": "IMG/PR",
+        "n": "4,773",
+        "r": "1.15",
+        "s": "1.00",
+        "g": "18.8%"
+      },
+      {
+        "c": "the candidates",
+        "n": "50",
+        "r": "2.40",
+        "s": "2.12",
+        "g": "93%",
+        "hi": true
+      }
+    ],
+    "note": "Chance for the gap statistic is 20%. The candidates are the only thing in the whole corpus that departs from it."
+  },
+  "junction": {
+    "head": [
+      "test",
+      "top 50",
+      "CRISPRCasdb",
+      "IMG/VR arrays",
+      "chance"
+    ],
+    "rows": [
+      {
+        "t": "repeat with ≥ 3 GGs at 5 nt spacing",
+        "a": "14/33 (42%)",
+        "b": "82/11,163 (0.7%)",
+        "c": "71/15,855 (0.45%)",
+        "d": "—",
+        "hi": true
+      },
+      {
+        "t": "spacer ladder in frame into the next repeat",
+        "a": "111/136 (82%)",
+        "b": "829/4,227 (19.6%)",
+        "c": "430/1,589 (27.1%)",
+        "d": "20%",
+        "hi": true
+      },
+      {
+        "t": "… elements with a majority of junctions in frame",
+        "a": "22/25",
+        "b": "133/1,231 (10.8%)",
+        "c": "94/613 (15.3%)",
+        "d": "—"
+      },
+      {
+        "t": "repeat ladder to spacer ladder, offset 0 or 4",
+        "a": "113/136 (83%)",
+        "b": "41.1%",
+        "c": "46.8%",
+        "d": "40%"
+      },
+      {
+        "t": "interior repeats crossed by one unbroken ladder",
+        "a": "2/176",
+        "b": "3/189,637",
+        "c": "35/116,940",
+        "d": "—"
+      }
+    ],
+    "note": "A side counts only if it carries a ladder of at least 2 GGs. 33 corrected elements, lowest rank as representative; controls are distinct repeats from the CRISPRCasdb and IMG/VR window sets."
+  },
+  "acelake": {
+    "head": [
+      "segment",
+      "length",
+      "G[AC] — its own anchor",
+      "GG — the YnnGG frame",
+      "YnnGG pentamers"
+    ],
+    "rows": [
+      {
+        "s": "spacer 1",
+        "l": "51 bp",
+        "a": "run 9, over 10 sites",
+        "g": "run 2, over 6 sites",
+        "y": "1"
+      },
+      {
+        "s": "spacer 2",
+        "l": "49 bp",
+        "a": "run 8, over 10",
+        "g": "run 2, over 5",
+        "y": "1"
+      },
+      {
+        "s": "spacer 3",
+        "l": "46 bp",
+        "a": "run 8, over 10",
+        "g": "run 1, over 2",
+        "y": "0"
+      },
+      {
+        "s": "spacer 4",
+        "l": "56 bp",
+        "a": "run 9, over 13",
+        "g": "run 1, over 3",
+        "y": "1"
+      },
+      {
+        "s": "whole array",
+        "l": "387 bp",
+        "a": "run 10, over 57",
+        "g": "run 2, over 26",
+        "y": "13, scattered",
+        "hi": true
+      }
+    ],
+    "note": "Recomputed from the deposited sequence for this page, on the effector strand under minced's own 5 × 37 bp repeat convention. Every figure reproduces the 2026-11-09 measurement exactly."
+  },
+  "composition": {
+    "n": 34,
+    "pos4": "G 34 / 34",
+    "pos5_amino": 34,
+    "pos5_keto": 0,
+    "ynngg_c": 13,
+    "ynngg_t": 0
+  },
+  "fourarrays": {
+    "head": [
+      "array",
+      "",
+      "repeats",
+      "identity",
+      "spacers significant",
+      "repeats significant",
+      "anchor",
+      "grammar",
+      "effector"
+    ],
+    "rows": [
+      {
+        "c": "Ga0374944_614632",
+        "tag": "Ace Lake",
+        "ace": true,
+        "rep": "5 × 37 bp",
+        "idy": "0.9946",
+        "sig": "4/4",
+        "rsig": "0/5",
+        "anch": "G[AC]",
+        "gram": "NNN-G-M",
+        "eff": "c014, 225.5"
+      },
+      {
+        "c": "Ga0307928_10007721",
+        "tag": "sister",
+        "ace": true,
+        "rep": "5 × 45 bp",
+        "idy": "0.9867",
+        "sig": "4/4",
+        "rsig": "0/5",
+        "anch": "G[AC]",
+        "gram": "NNN-G-M",
+        "eff": "c014, 225.5"
+      },
+      {
+        "c": "Ga0334862_001585",
+        "tag": "new",
+        "rep": "6 × 23 bp",
+        "idy": "0.9203",
+        "sig": "5/5",
+        "rsig": "0/6",
+        "anch": "CC",
+        "gram": "NN·C-C",
+        "eff": "c016, 102.1"
+      },
+      {
+        "c": "Ga0335085_10013820",
+        "tag": "new",
+        "rep": "5 × 23 bp",
+        "idy": "0.8957",
+        "sig": "3/4",
+        "rsig": "0/5",
+        "anch": "CC",
+        "gram": "NN·C-C",
+        "eff": "c019, 311.1"
+      }
+    ],
+    "note": "Tier 3 = every scoreable spacer significant against a dinucleotide-preserving permutation null, zero repeats significant, one shared winning anchor. All four are arrays minced called at DEFAULT settings, so minced drew the repeat and spacer boundaries."
+  },
+  "split": {
+    "head": [
+      "locus",
+      "repeat block",
+      "identity",
+      "position-3 entropy",
+      "type"
+    ],
+    "rows": [
+      {
+        "l": "Ga0208029_1000459",
+        "r": "36 bp",
+        "i": "1.000",
+        "e": "0.09",
+        "t": "repeat-grade"
+      },
+      {
+        "l": "Ga0373625_0068125",
+        "r": "18 bp",
+        "i": "1.000",
+        "e": "0.46",
+        "t": "repeat-grade"
+      },
+      {
+        "l": "Ga0075122_10000179",
+        "r": "21 bp",
+        "i": "0.968",
+        "e": "0.91",
+        "t": "repeat-grade"
+      },
+      {
+        "l": "Ga0436617_0000353",
+        "r": "57 bp",
+        "i": "0.947",
+        "e": "0.98",
+        "t": "repeat-grade"
+      },
+      {
+        "l": "Ga0373485_008766",
+        "r": "3 bp",
+        "i": "—",
+        "e": "0.99",
+        "t": "grammar-grade"
+      },
+      {
+        "l": "Ga0400235_0000001",
+        "r": "7 bp",
+        "i": "0.943",
+        "e": "1.34",
+        "t": "grammar-grade"
+      },
+      {
+        "l": "Ga0105152_10004013",
+        "r": "10 bp",
+        "i": "1.000",
+        "e": "1.96",
+        "t": "grammar-grade"
+      },
+      {
+        "l": "Ace Lake Ga0374944_614632",
+        "r": "32 bp",
+        "i": "0.828",
+        "e": "1.79",
+        "t": "both",
+        "hi": true
+      }
+    ],
+    "note": "Repeat block = the consensus extended from the gap segments' 5′ ends while the column's modal-base share holds at 0.60. Position-3 entropy is over in-register spacer pentamers, max 2 bits. Positions 4–5 read 0.00 by construction — the anchor sweep selected on them — and are never quoted."
+  },
+  "arms": {
+    "head": [
+      "arm",
+      "arrays",
+      "tier 3 passes"
+    ],
+    "rows": [
+      {
+        "a": "viral contigs carrying a vipr",
+        "n": "175",
+        "p": "4",
+        "hi": true
+      },
+      {
+        "a": "viral contigs with NO vipr, length-matched",
+        "n": "869",
+        "p": "0"
+      },
+      {
+        "a": "bacterial genomes carrying a chromosomal vipr",
+        "n": "745",
+        "p": "0"
+      }
+    ]
+  },
+  "frontmatter": [
+    "note",
+    "vrRNA in CRISPR space",
+    "2026-11-16",
+    "computational",
+    "done"
+  ],
+  "provenance": "An agent wrote this page on 2026-11-16 from Evan's records on this Mac - FINDINGS_ynngg_corpuswide.md, ARRAY_FIRST_RESULT.md and the array sequences in the viewer's own data. None of the words below are his. It belongs to the vrRNA in CRISPR space board, and it collects what entries 153, 155, 156, 157, 159, 160, 161 and 162 hold one piece at a time.",
+  "files": [
+    [
+      "15_vrrna_in_crispr_space/FINDINGS_ynngg_corpuswide.md",
+      "71,604 bytes on disk - the long-form record, sections 1 to 14"
+    ],
+    [
+      "15_vrrna_in_crispr_space/ARRAY_FIRST_RESULT.md",
+      "38,839 bytes on disk - the array-first search, its three arms and its corrections"
+    ],
+    [
+      "15_vrrna_in_crispr_space/ARRAY_FIRST_PREREGISTRATION.md",
+      "7,516 bytes on disk - written before any array was verified from sequence"
+    ],
+    [
+      "15_vrrna_in_crispr_space/viewer/assets/believed.json",
+      "21,031 bytes on disk - the four arrays' sequences, which section 05 was recomputed from"
+    ],
+    [
+      "GenBank/2026-11-08 acelake_class_array_first/",
+      "the annotated records for the four template-passing arrays"
+    ]
+  ],
+  "came_from": [
+    [
+      "Corpus-wide motif test",
+      "the motif is CnnGG and the element is not one giant vrRNA (entry 153, 2026-11-04)"
+    ],
+    [
+      "YnnGG pentamer annotation",
+      "the top-50 arrays for Geneious, and the exhaustive labelling of the ten clean-repeat records (entries 155 and 156, 2026-11-04 and 2026-11-06)"
+    ],
+    [
+      "The GG anchor is the search bias",
+      "not the Evo 2 ranking (entry 157, 2026-11-06)"
+    ],
+    [
+      "Minced-free period-5 ladder census",
+      "Ace Lake's architecture across 877 independent elements (entry 159, 2026-11-06)"
+    ],
+    [
+      "Pre-registered Mantel test",
+      "grammar against the effector tree (entry 160, 2026-11-07)"
+    ],
+    [
+      "Array-first pre-registered search",
+      "4 of 175 against 0 of 1,614 (entry 161, 2026-11-08)"
+    ],
+    [
+      "Ace Lake's own array carries no YNNGG ladder",
+      "(entry 162, 2026-11-09)"
+    ],
+    [
+      "Cluster work",
+      "biotite:/groups/doudna/evany/ladderhunt/ and its arrayfirst/ subdirectory"
+    ]
+  ],
+  "relates": [
+    [
+      "relates",
+      "VIPR target prediction: the <code>strict_ynngg_fraction &gt;= 0.6</code> gate in <code>scripts/04b</code> filters on the repeat holding the motif, and would drop Ace Lake"
+    ],
+    [
+      "relates",
+      "LEAD1 bench decision: transcription and processing are unmeasured there too, and that is the same blocker this page ends on"
+    ],
+    [
+      "then",
+      "the unit-count and unit-length distribution over the 24 independent elements, which is what would test the expansion hypothesis"
+    ]
+  ]
+}

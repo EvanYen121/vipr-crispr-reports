@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- BEGIN HEAD -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>vrRNA in CRISPR space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/nav.css?v=2">
+<link rel="stylesheet" href="assets/viewer.css?v=2">
+<!-- END HEAD -->
+</head>
+<body>
+<!-- BEGIN NAV -->
+<nav class="sitenav" aria-label="Pages in this set"><div class="sitenav-in">
+  <a href="index.html" aria-current="page">Contents</a>
+  <a href="acelake.html">Ace Lake</a>
+  <a href="grammar.html">The grammar</a>
+  <a href="search.html">The search</a>
+  <a href="open.html">Open questions</a>
+  <a href="candidates.html">All 175</a>
+  <a href="ladder.html">Ten arrays</a>
+  <span class="out"><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a><a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a></span>
+</div></nav>
+<!-- END NAV -->
+<main class="page">
+
+  <header>
+    <div class="fm">
+      <span>set</span><span>vrRNA in CRISPR space</span><span>July to November 2026</span>
+      <span>computational</span><span>handed over</span>
+    </div>
+    <h1 style="margin-top:10px">vrRNA in CRISPR space</h1>
+    <p class="prov">Evan Yen, Doudna Lab. Written on leaving, December 2026. Five reports and two
+    viewers on a period-5 repeat grammar found beside <i>vipr</i> effectors, and on the one
+    element the thread was built on.</p>
+  </header>
+
+  <section class="verdict" aria-labelledby="v">
+    <b id="v">What this thread is.</b>
+    <p>A VIPR guide array is supposed to be a <code>YNNGG</code> tandem repeat. Scanning for that
+    pattern across metagenomic viral contigs turned up a period-5 ladder sitting next to
+    <i>vipr</i> effectors in places with no CRISPR array at all, and the element it was all
+    calibrated on, an Ace Lake viral contig, turns out not to carry a
+    <code>YnnGG</code> ladder itself. The work here is the grammar, the element, the search for
+    more like it, and an honest list of what none of it establishes.</p>
+  </section>
+
+  <section aria-labelledby="r">
+    <h2 id="r">The five pages</h2>
+    <ul class="finds">
+      <li><a href="acelake.html"><b>The Ace Lake element</b></a> — one locus, two assemblies, and
+      what its array actually is: six repeats, five spacers, 460 bp, with no
+      <code>YnnGG</code> ladder in it. Also the untested repeat-expansion idea.</li>
+      <li><a href="grammar.html"><b>The period-5 grammar</b></a> — where the thread started, what
+      the motif is (<code>CnnGG</code>, not <code>YnnGG</code>), the controls against 135,863 real
+      CRISPR arrays, and why the repeats are not guide units.</li>
+      <li><a href="search.html"><b>Looking for more of them</b></a> — the array-first search,
+      4 of 175 against 0 of 1,614, the two new loci, and the caller-free census that says the
+      architecture recurs.</li>
+      <li><a href="open.html"><b>What is not established</b></a> — the published paper and where
+      this work touches it, the transcription blocker that has not moved in five months, and
+      everything that is a hypothesis rather than a measurement.</li>
+      <li><a href="candidates.html"><b>All 175 candidates</b></a> and
+      <a href="ladder.html"><b>the ten clean-repeat arrays</b></a> — the two interactive viewers,
+      carried over unchanged in what they draw.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t">
+    <h2 id="t">Four things that will mislead you</h2>
+    <div class="body">
+      <p><b>Half the numbers here have a file in this repository and half do not.</b> Everything
+      from the September Evo 2 sweep and the November array-first search is in
+      <a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a>
+      and can be recomputed. The corpus-wide census from 2026-11-06 onward, which is where the
+      largest numbers live, was computed on the cluster and only its write-up came back to this
+      machine. Every section says which of the two it is, and a figure marked
+      <span class="cite">on the cluster</span> is one you cannot check from here.</p>
+
+      <p><b>Element labels do not mean the same thing in two files.</b> The independent-element
+      count was computed four times as the clustering changed, giving 28, 33 and 34, and the
+      <code>E##</code> labels collide between schemes: Ace Lake is <code>E18</code> under the
+      28-element scheme and <code>E14</code> under the 34-element one. A bare <code>E##</code>
+      is not an identifier. Use the contig accession.</p>
+
+      <p><b>Strand is a choice, not a measurement, and the drawings inherit it.</b>
+      <code>CC</code> on one strand is <code>GG</code> on the other, so a viewer framed on
+      <code>GG</code> draws a <code>CC</code>-anchored ladder correctly from the complement and
+      cannot draw a <code>G[AC]</code> ladder at all. Ace Lake and its sister read 2 in a
+      <code>GG</code> frame against a true run of 10. The two newer arrays look stronger than Ace
+      Lake in the viewers and are not. Read the ladder number, never the picture.</p>
+
+      <p><b>A repeat signature in five samples is one element assembled five times.</b> Inside each
+      multi-contig signature, skani collapses every one tested to a single element at 99.69 to
+      100% identity. Counts of independent elements come from the contig union-find, never from
+      signature counts.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="f">
+    <h2 id="f">Files</h2>
+    <p class="lede">Everything the pages cite that exists on this machine travels with them.
+    <a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/data" target="_blank" rel="noopener">data/</a>
+    holds the four result tables the viewers and tables are drawn from;
+    <a href="https://github.com/EvanYen121/vipr-crispr-reports/tree/main/scripts" target="_blank" rel="noopener">scripts/</a>
+    holds the code that produced them. The larger intermediates stay on biotite under the
+    <code>doudna</code> group, which is readable by anyone in the group, and the pages name the
+    directory wherever a number came from there.</p>
+  </section>
+
+</main>
+</body>
+</html>
